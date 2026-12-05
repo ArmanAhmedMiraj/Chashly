@@ -259,7 +259,7 @@ function renderMarket() {
   const needs = ["all", "fungicide", "sprayer", "fertiliser", "seed", "pump"];
   $("#mk-filter").innerHTML = needs.map((n) => `<button type="button" class="${n === mkNeed ? "on" : ""}" data-n="${n}">${n === "all" ? L(D.all) : L(D.need[n])}</button>`).join("");
   const shops = SAMPLE_SHOPS.filter((s) => mkNeed === "all" || s.sells.includes(mkNeed)).sort((a, b) => a.km - b.km);
-  $("#mk-shops").innerHTML = shops.map((s) => `<div class="shop"><div><b>${L(s.name)}</b>${s.sells.map((x) => `<span class="tag">${L(D.need[x])}</span>`).join("")}<div class="small">${s.hours} · ${s.open ? L(D.open) : L(D.closed)}</div><button type="button" class="btn ghost sm" data-nb="dir">${lang === "bn" ? "দিকনির্দেশ" : "Directions"}</button></div><div><b>${s.km} ${L(D.km)}</b></div></div>`).join("");
+  $("#mk-shops").innerHTML = shops.map((s) => `<div class="shop"><div class="si"><b>${L(s.name)}</b><div class="tags">${s.sells.map((x) => `<span class="tag">${L(D.need[x])}</span>`).join("")}</div><div class="small muted">${s.hours} · ${s.open ? L(D.open) : L(D.closed)}</div></div><div class="sr"><b>${s.km} ${L(D.km)}</b><button type="button" class="btn ghost sm" data-nb="dir">${lang === "bn" ? "দিকনির্দেশ" : "Directions"}</button></div></div>`).join("");
   $("#mk-prices").innerHTML = SAMPLE_PRICES.map((p) => `<div class="price"><span>${L(p.crop)}</span><b class="${p.trend > 0 ? "up" : p.trend < 0 ? "dn" : ""}">${p.price} ${p.trend > 0 ? "▲" : p.trend < 0 ? "▼" : "–"}</b></div>`).join("");
 }
 
@@ -333,7 +333,7 @@ function renderHome() {
   $("#home-sub").textContent = L(f.name) + " · " + L(c.name) + " · " + f.areaDec + (lang === "bn" ? " শতক" : " decimal");
   $("#home-spray").className = "card verdict " + v.cls;
   $("#home-spray").innerHTML = `<div class="k">${L(D.sprayK)}</div><div class="v">${v.title}</div><a href="#spray">${L(T.nav_spray)} →</a>`;
-  $("#home-risk").innerHTML = `<div class="k">${L(D.riskK)}</div><div class="v">${L(c.name)}: ${L(r.disease)}</div><span class="pill ${lv}">${L(D[lv])}</span> <a href="#risk">→</a>`;
+  $("#home-risk").innerHTML = `<div class="k">${L(D.riskK)}</div><div class="v">${L(c.name)}: ${L(r.disease)}</div><div><span class="pill ${lv}">${L(D[lv])}</span></div><a href="#risk">${L(T.nav_risk)} →</a>`;
   $("#home-irr").innerHTML = `<div class="k">${L(D.irrK)}</div><div class="v">${ir.need ? L(D.irrYes) : L(D.irrNo)}</div><a href="#irrigation">${L(T.nav_irr)} →</a>`;
   $("#week").innerHTML = SAMPLE_WEEK[fieldId].map(([a, b, ic], i) => `<div class="day"><b>${lang === "bn" ? D.days[i] : D.daysEn[i]}</b><div class="ic2">${ic}</div><span>${a}° / ${b}°</span></div>`).join("");
 }
@@ -437,7 +437,7 @@ function renderHomeAlerts() {
     ["radar", "radar", { bn: "পাশের ইউনিয়নে ৯টি ব্লাইট স্ক্যান (নমুনা)", en: "9 blight scans in the next union (sample)" }, { bn: "আজ সন্ধ্যায় জমি দেখুন", en: "Scout your field this evening" }, "#B8321F"],
     ["weather", "sun", { bn: "কাল সকালে কুয়াশা (নমুনা)", en: "Fog tomorrow morning (sample)" }, { bn: "সকালে স্প্রে এড়ান", en: "Avoid a morning spray" }, "#16613F"],
   ];
-  $("#home-alerts").innerHTML = items.map(([id, i, t, d, c]) => `<a class="card hz" style="--c:${c};text-decoration:none;color:inherit" href="#${id}">${ic(i)}<span><b>${L(t)}</b><br><span class="muted">${L(d)}</span></span></a>`).join("");
+  $("#home-alerts").innerHTML = items.map(([id, i, t, d, c]) => `<a class="card hz" style="--c:${c};text-decoration:none;color:inherit" href="#${id}">${ic(i)}<span class="hz-t"><b>${L(t)}</b><span class="muted">${L(d)}</span></span></a>`).join("");
 }
 
 function renderEmpty() {

@@ -267,3 +267,162 @@ dialog label{display:grid;gap:3px;margin:10px 0;font-weight:600}
   .l-copy h1{font-size:clamp(2rem,9vw,3rem)}
 }
 #result{scroll-margin-top:96px}
+
+/* =====================================================
+   POLISH LAYER: spacing, alignment, consistency
+   ===================================================== */
+:root{--shadow:0 1px 2px rgba(12,65,41,.06),0 8px 22px rgba(12,65,41,.06);--gap:20px}
+body{font-size:17px}
+main{margin-inline:auto;padding:36px 40px 120px}
+.top{padding:14px 40px;gap:14px}
+.top .chip.sample{font-weight:600}
+.card{padding:24px;box-shadow:var(--shadow);border:1px solid rgba(12,65,41,.07)}
+
+/* page rhythm: one consistent gap between every block on a page */
+.view>h1{margin:0 0 10px}
+.view>.lead{margin:0 0 var(--gap);max-width:68ch}
+.view>*+*:not(h1):not(.lead){margin-top:var(--gap)}
+.view>h2{margin:36px 0 -4px}
+.hero{margin-bottom:var(--gap);align-items:center}
+.hero+*{margin-top:0!important}
+.hero p{margin:6px 0 0}
+.grid3,.map-grid,.mk-grid,.console,.doc-grid{gap:var(--gap)}
+.grid3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+
+/* Today cards share one structure */
+.grid3>.card{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.card .k{font-size:.92rem;font-weight:600;color:var(--mute);margin:0}
+.card .v{font-family:"Anek Bangla","Hind Siliguri",sans-serif;font-size:1.55rem;font-weight:800;line-height:1.2;margin:0;color:var(--g900)}
+.verdict .v{margin:0}
+.verdict.big .v{font-size:2.3rem}
+.grid3>.card>a:last-child{margin-top:auto;font-weight:700;text-decoration:none}
+.grid3>.card>a:last-child:hover{text-decoration:underline}
+.verdict{border-left-width:8px}
+.pill{padding:4px 14px}
+
+/* 7-day strip */
+.week{gap:12px}
+.day{padding:16px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:var(--shadow)}
+.day b{margin:0}.day .ic2{line-height:1}
+
+/* alert cards */
+.hz{margin:0;align-items:flex-start;box-shadow:var(--shadow);border-left-width:6px;padding:18px 20px}
+.hz .ic{margin-top:2px}
+.hz-t{display:flex;flex-direction:column;gap:4px;line-height:1.35}
+.hi{box-shadow:var(--shadow)}
+
+/* Plant Doctor */
+.doc-grid{grid-template-columns:minmax(320px,440px) minmax(0,1fr);align-items:stretch}
+.doc-grid>.card:first-child{display:flex;flex-direction:column}
+.doc-grid h3{margin:0 0 12px}
+.doc-grid h3:not(:first-child){margin-top:22px}
+.doc-grid .chips{margin:0}
+.card ul.tips{padding-left:0;margin:0 0 14px}
+.tips li{padding:4px 14px}
+.drop{min-height:176px}
+.doc-grid .small{margin:16px 0 8px}
+.doc-grid .small.warn{margin:14px 0 0}
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.samples button{width:auto;padding:6px 6px 8px}
+#check{margin-top:20px}
+.result .empty{min-height:360px;padding:20px}
+.result .empty p{margin-top:14px}
+.res-head{gap:20px}
+.cols section{padding:16px 18px}
+.cols h3{font-size:1.05rem;margin:0 0 8px}
+
+/* Spray */
+.legend{gap:8px 22px;margin-top:6px}
+.legend .sw{margin:0 6px 0 0}
+.slot{padding:10px 4px}
+.slot small{color:var(--mute)}
+
+/* controls / cards that hold h3 */
+.card>h3:first-child{margin-top:0}
+
+/* Shops */
+.mk-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+#mk-filter{margin:0}
+.shop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0}
+.shop:first-child{padding-top:0}
+.shop:last-child{padding-bottom:0}
+.shop .si{display:flex;flex-direction:column;gap:6px;min-width:0}
+.shop .tags{display:flex;flex-wrap:wrap;gap:6px}
+.shop .tag{margin:0}
+.shop .sr{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+.price{padding:12px 0}
+
+/* Radar / console / map */
+.map-grid,.console{align-items:start}
+.view>.btn{align-self:flex-start}
+.q{box-shadow:0 1px 2px rgba(12,65,41,.05)}
+.console .queue{gap:12px}
+button.q.sel{outline-offset:-1px}
+
+/* forms inside dialogs and chat */
+#as-form input{min-width:0}
+.m{line-height:1.45}
+
+/* landing hero: calmer headline so it sits in 3-4 lines */
+.l-copy h1{font-size:clamp(2.3rem,4.6vw,4.3rem);line-height:1.06}
+.l-hero-body{padding-bottom:80px}
+.l-copy{gap:24px}
+.l-all .head{align-items:flex-end}
+.qcol{gap:16px}
+.qcol a{align-items:center}
+.l-officer .two{gap:6px 28px}
+
+@media (max-width:1000px){
+  main{padding:28px 24px 120px}.top{padding:12px 24px}
+}
+@media (max-width:860px){
+  :root{--gap:16px}
+  main{padding:20px 16px 130px}
+  .card{padding:18px}
+  /* top bar: one tidy row on phones */
+  .top{flex-wrap:nowrap;gap:10px;padding:10px 14px}
+  .field-pick{flex:1;min-width:0}
+  .field-pick>span{display:none}
+  .field-pick select{width:100%;min-width:0;font-size:1rem;padding:8px 10px;text-overflow:ellipsis}
+  .top .btn.sm{padding:0;width:44px;min-height:44px;flex:none}
+  .top .btn.sm span{display:none}
+  .top .chip.sample{margin-left:0;flex:none;font-size:.72rem;padding:3px 9px;white-space:nowrap}
+  .hero{flex-direction:column;align-items:stretch;gap:14px}
+  .hero .btn{width:100%}
+  .grid3{grid-template-columns:1fr}
+  .week{gap:8px}
+  .verdict.big .v{font-size:1.9rem}
+  .samples{gap:8px}
+  .shop{grid-template-columns:1fr}
+  .shop .sr{flex-direction:row-reverse;justify-content:space-between;align-items:center;text-align:left}
+  .res-head svg{width:96px}
+  /* tab bar: all labels on one baseline */
+  .tabbar{align-items:stretch}
+  .tabbar a,.tabbar button{justify-content:flex-end;padding:6px 0 4px;min-height:60px}
+  .tabbar a.mid{margin-top:0}
+  .tabbar a.mid .ic{margin-top:-26px}
+}
+@media (max-width:420px){
+  .top .chip.sample{display:none}
+}
+
+/* coloured card edges drawn as an inset shadow so they follow the rounded corners */
+.verdict,.verdict.wait,.verdict.stop{border-left:1px solid rgba(12,65,41,.07)!important;--vc:var(--ok);box-shadow:var(--shadow),inset 8px 0 0 var(--vc)}
+.verdict.wait{--vc:var(--amber)}.verdict.stop{--vc:var(--red)}
+.grid3>.card .k,.verdict .k{padding-left:6px}
+.grid3>.card.verdict{padding-left:30px}
+.hz{border-left:1px solid rgba(12,65,41,.07)!important;box-shadow:var(--shadow),inset 6px 0 0 var(--c);padding-left:26px}
+.grid3>.card.hz{flex-direction:row;align-items:flex-start;gap:14px}
+.grid3>.card .k{padding-left:0}
+.sample-strip{display:none;margin:0 0 14px;font-size:.8rem;font-weight:600;color:#6b4300;background:#FFF3D0;border:1px solid #EBCB78;border-radius:99px;padding:3px 12px;width:max-content;max-width:100%}
+@media (max-width:420px){.sample-strip{display:block}}
+
+/* fixes after review */
+.verdict,.verdict.big{padding-left:32px}
+.verdict .k,.grid3>.card .k{padding-left:0}
+.legend{gap:6px}
+.legend .sw:not(:first-child){margin-left:16px}
+@media (max-width:860px){
+  .doc-grid,.map-grid,.mk-grid,.console{grid-template-columns:minmax(0,1fr)}
+  .verdict,.verdict.big{padding-left:28px}
+}
