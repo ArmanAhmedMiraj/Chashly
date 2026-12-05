@@ -3,246 +3,407 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chashly (চাষলি) · Bangla farm advisor and plant doctor</title>
-<meta name="description" content="Chashly is a Bangla farm advisor and plant doctor. This is the Round 1 static frontend mockup with sample data.">
+<title>চাষলি (Chashly) · Bangla plant doctor and farm advisor</title>
+<meta name="description" content="Chashly is a Bangla plant doctor and farm advisor. Round 1 static frontend mockup with sample data.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<body class="is-landing">
 
-<aside class="side" id="side">
-  <a class="brand" href="#home" aria-label="Chashly home">
-    <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M20 4c9 3 15 10 14 19-1 8-8 13-14 13S7 31 6 23C5 14 11 7 20 4z" fill="#e8b931"/><path d="M20 10v24M20 20l7-6M20 26l-7-6" stroke="#1f4d3a" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
-    <span><b>চাষলি</b><small>Chashly</small></span>
-  </a>
-  <nav id="nav" aria-label="Main">
-    <a href="#home" data-view="home"><i>🏡</i><span data-t="nav_home">Today</span></a>
-    <a href="#doctor" data-view="doctor" class="hot"><i>🩺</i><span data-t="nav_doctor">Plant Doctor</span></a>
-    <a href="#spray" data-view="spray"><i>🌦</i><span data-t="nav_spray">Spray or wait</span></a>
-    <a href="#risk" data-view="risk"><i>⚠️</i><span data-t="nav_risk">Disease alerts</span></a>
-    <a href="#suit" data-view="suit"><i>🌱</i><span data-t="nav_suit">What to grow</span></a>
-    <a href="#rotation" data-view="rotation"><i>🔁</i><span data-t="nav_rot">Crop rotation</span></a>
-    <a href="#irrigation" data-view="irrigation"><i>💧</i><span data-t="nav_irr">Irrigation plan</span></a>
-    <a href="#map" data-view="map"><i>🗺</i><span data-t="nav_map">Field map</span></a>
-    <a href="#market" data-view="market"><i>🛒</i><span data-t="nav_mkt">Shops and prices</span></a>
-    <a href="#assistant" data-view="assistant"><i>💬</i><span data-t="nav_ask">Ask Chashly</span></a>
-    <a href="#history" data-view="history"><i>📒</i><span data-t="nav_hist">My scans</span></a>
-  </nav>
-  <div class="side-foot">
-    <div class="seg" role="group" aria-label="Language">
-      <button id="lang-bn" type="button">বাংলা</button>
-      <button id="lang-en" type="button">English</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-14 15z"/><path d="M5 19l8-8"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4 4 0 010-8 5 5 0 019.5 1A3.5 3.5 0 0117 15z"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+<symbol id="i-river" viewBox="0 0 24 24"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 12h8"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-soil" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20c0-5 3-8 7-8s7 3 7 8"/><path d="M12 12V6M9 8l3-2 3 2"/></symbol>
+<symbol id="i-sat" viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" transform="rotate(45 12 12)"/><path d="M5 5l4 4M15 15l4 4M3 21l4-4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 14c0-3 3-5 7-5 0 4-3 6-7 5z"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-14 5M4 12a8 8 0 0114-5"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</defs>
+</svg>
+
+<a class="skip" href="#main" data-bn="মূল অংশে যান" data-en="Skip to content">Skip to content</a>
+
+<!-- ============ LANDING ============ -->
+<div id="landing">
+  <section class="l-hero">
+    <nav class="l-nav" aria-label="Site">
+      <a class="brand" href="#landing"><svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c10 3 16 11 15 20-1 8-8 14-15 14S6 31 5 23C4 14 10 6 20 3z" fill="#F3A712"/><path d="M20 9v26" stroke="#0C4129" stroke-width="2.4" stroke-dasharray="4 3"/><path d="M20 19l7-6M20 26l-7-6" stroke="#0C4129" stroke-width="2.4" stroke-linecap="round"/></svg><b>চাষলি</b></a>
+      <span class="grow"></span>
+      <a class="l-link" href="#how" data-bn="কীভাবে কাজ করে" data-en="How it works">How it works</a>
+      <a class="l-link" href="#all" data-bn="যা যা পারে" data-en="What it does">What it does</a>
+      <a class="l-link" href="#officer" data-bn="অফিসারদের জন্য" data-en="For officers">For officers</a>
+      <span class="seg lang"><button type="button" class="lang-bn">বাংলা</button><button type="button" class="lang-en">English</button></span>
+      <a class="btn white" href="#home" data-bn="অ্যাপ খুলুন" data-en="Open the app">Open the app</a>
+    </nav>
+    <div class="l-hero-body">
+      <div class="l-copy">
+        <h1 data-bn="একটা পাতার ছবি। রোগের নাম, ওষুধ, আর স্প্রের সঠিক সময়।" data-en="One leaf photo. The disease name, the treatment and the right time to spray.">One leaf photo.</h1>
+        <p class="l-sub" data-bn="চাষলি বাংলায় কথা বলা খামার-সহকারী। জমির মাটি, আকাশ আর আশপাশের রোগের খবর মিলিয়ে বলে আজ কী করবেন। সস্তা ফোনে চলার জন্য বানানো।" data-en="Chashly is a farm assistant that speaks Bangla. It combines your soil, the sky and disease news nearby to tell you what to do today. Built for low-cost phones.">…</p>
+        <div class="row">
+          <a class="btn amber big" href="#doctor"><svg class="ic"><use href="#i-camera"/></svg><span data-bn="পাতা দেখান" data-en="Check a leaf">Check a leaf</span></a>
+          <a class="btn ghost-light big" href="#home" data-bn="নমুনা জমি দেখুন" data-en="See a sample field">See a sample field</a>
+        </div>
+        <span class="l-note" data-bn="অ্যাকাউন্ট লাগে না। বিনামূল্যে, কৃষকের জন্য।" data-en="No account needed. Free for farmers.">No account needed.</span>
+      </div>
+      <div class="l-art">
+        <svg viewBox="0 0 520 560" role="img" aria-label="Potato leaf with disease spots marked">
+          <circle cx="270" cy="280" r="250" fill="#13503A"/>
+          <path d="M270 40c120 36 180 140 158 260-18 100-96 170-158 170s-140-70-158-170C90 180 150 76 270 40z" fill="#5E9A4A"/>
+          <path d="M270 60v400" stroke="#2F6B2E" stroke-width="6"/>
+          <path d="M270 160l90-60M270 240l-100-70M270 300l110-60M270 370l-95-55M270 420l70-40" stroke="#2F6B2E" stroke-width="4" fill="none"/>
+          <circle cx="210" cy="200" r="26" fill="#4A3420"/><circle cx="210" cy="200" r="38" fill="none" stroke="#C3CB76" stroke-width="7" opacity=".7"/>
+          <circle cx="320" cy="320" r="34" fill="#3E2A18"/><circle cx="320" cy="320" r="48" fill="none" stroke="#C3CB76" stroke-width="7" opacity=".6"/>
+          <circle cx="200" cy="360" r="16" fill="#4A3420"/>
+          <circle cx="210" cy="200" r="54" fill="none" stroke="#F3A712" stroke-width="4" stroke-dasharray="10 7"/>
+          <circle cx="320" cy="320" r="64" fill="none" stroke="#F3A712" stroke-width="4" stroke-dasharray="10 7"/>
+        </svg>
+        <div class="callout c1"><small data-bn="৯৩% নিশ্চিত · নমুনা" data-en="93% sure · sample">93% sure</small><b data-bn="লেট ব্লাইট, মাঝারি" data-en="Late blight, moderate">Late blight</b></div>
+        <div class="callout c2"><small data-bn="আকাশ দেখে · নমুনা" data-en="From the forecast · sample">From the forecast</small><b data-bn="বিকাল ৩টার পরে স্প্রে" data-en="Spray after 3 pm">Spray after 3 pm</b></div>
+      </div>
     </div>
-    <p class="mock-note" data-t="mock_note">Round 1 mockup. Every number and result on this site is sample data.</p>
-  </div>
-</aside>
+  </section>
 
-<header class="top">
-  <button id="menu" type="button" aria-label="Menu" aria-expanded="false">☰</button>
-  <label class="field-pick">
-    <span data-t="field_label">My field</span>
-    <select id="field"></select>
-  </label>
-  <button type="button" class="btn ghost sm" data-nb="gps" data-t="gps_btn">Use my location</button>
-  <span class="chip sample" data-t="sample_chip">Sample data</span>
-</header>
+  <section class="l-stats">
+    <div class="stat"><b data-bn="২৫–৫৭%" data-en="25–57%">25–57%</b><p data-bn="আলুর ফলন প্রতি বছর লেট ব্লাইটে নষ্ট হতে পারে, দেশের প্রধান আলু রোগে।" data-en="of the potato crop can be lost each year to late blight, the main potato disease in the country.">…</p><small>FAO e-Agriculture, GEOPOTATO</small></div>
+    <div class="stat"><b data-bn="প্রায় ৪৫%" data-en="About 45%">45%</b><p data-bn="বাংলাদেশের শ্রমজীবী মানুষ কৃষিতে কাজ করেন। এত মানুষের কাছে প্রতিটা গ্রামে অফিসার পৌঁছানো কঠিন।" data-en="of Bangladesh’s workers are in agriculture. An officer cannot be in every village.">…</p><small data-bn="২০২৫ সালের শ্রম তথ্য" data-en="2025 labour data">2025 labour data</small></div>
+    <div class="stat"><b data-bn="৯টা–৫টা" data-en="9am–5pm">9–5</b><p data-bn="কৃষি কল সেন্টার ১৬১২৩ অফিস সময়ে চলে। রোগ ছড়ায় রাতেও, আর ভুল সময়ে স্প্রে করলে টাকা নষ্ট হয়।" data-en="is when the Krishi Call Centre, 16123, answers. Disease spreads at night too, and a badly timed spray wastes money.">…</p><small>ITU e-Agriculture Bangladesh</small></div>
+  </section>
 
-<main id="main">
+  <section id="how" class="l-how">
+    <h2 data-bn="জমিতে দাঁড়িয়েই, এক মিনিটে" data-en="Standing in the field, in one minute">…</h2>
+    <div class="steps">
+      <div><span class="dot amber"><svg class="ic"><use href="#i-camera"/></svg></span><b data-bn="১. একটা পাতার ছবি" data-en="1. One leaf photo">…</b><p data-bn="ক্যামেরায় পাতার ছায়া-রেখা দেখায় কোথায় ধরবেন। ঝাপসা হলে সাথে সাথে বলে দেয়।" data-en="The camera shows a leaf outline so you know how to hold it, and tells you right away if the photo is blurry.">…</p></div>
+      <div><span class="dot"><svg class="ic"><use href="#i-leaf"/></svg></span><b data-bn="২. রোগের নাম ও ক্ষতি" data-en="2. Disease and damage">…</b><p data-bn="বাংলায় রোগের নাম, কতটা নিশ্চিত, কতটা ক্ষতি, আর নিজে মিলিয়ে দেখার লক্ষণ।" data-en="The disease name in Bangla, how sure it is, how bad it is, and signs you can check yourself.">…</p></div>
+      <div><span class="dot"><svg class="ic"><use href="#i-clock"/></svg></span><b data-bn="৩. কখন স্প্রে করবেন" data-en="3. When to spray">…</b><p data-bn="পরের ২৪ ঘণ্টার বৃষ্টি ও বাতাস দেখে ঠিক সময় বলে, যাতে ওষুধ ধুয়ে না যায়।" data-en="It reads the next 24 hours of rain and wind and gives the right time, so the spray does not wash off.">…</p></div>
+      <div><span class="dot"><svg class="ic"><use href="#i-shop"/></svg></span><b data-bn="৪. কোথায় পাবেন, কাকে বলবেন" data-en="4. Where to buy, who to ask">…</b><p data-bn="কাছের দোকান যারা ওই ওষুধ রাখে, না হলে এক চাপে কৃষি অফিসারের কাছে।" data-en="Nearby shops that stock the treatment, or one tap to an agriculture officer.">…</p></div>
+    </div>
+  </section>
+
+  <section id="all" class="l-all">
+    <div class="l-all-in">
+      <div class="head"><h2 data-bn="কৃষকের পাঁচটা প্রশ্ন, একটা অ্যাপে" data-en="Five farmer questions, one app">…</h2><p data-bn="প্রতিটা পাতা একটা প্রশ্নের এক লাইনের উত্তর দিয়ে শুরু হয়। তারপর কেন, কতটা নিশ্চিত, আর এখন কী করবেন।" data-en="Every page starts with a one-line answer. Then why, how sure we are, and what to do now.">…</p></div>
+      <div class="qgrid" id="qgrid"></div>
+    </div>
+  </section>
+
+  <section class="l-radar">
+    <div class="radar-art">
+      <svg viewBox="0 0 520 400" role="img" aria-label="Disease map by union (sample)"><path d="M0 0h190l30 170L0 190z" fill="#F6D9D2"/><path d="M190 0h170l-20 160-120 10z" fill="#E8A495"/><path d="M360 0h160v220l-180-60z" fill="#F6D9D2"/><path d="M0 190l220-20 10 230H0z" fill="#C45242"/><path d="M220 170l120-10 180 60v180H230z" fill="#E8A495"/><g stroke="#EEF2E6" stroke-width="4" fill="none"><path d="M190 0l30 170M220 170L0 190M220 170l120-10M340 160L360 0M340 160l180 60M220 170l10 230"/></g><circle cx="170" cy="300" r="14" fill="#0E7FA0" stroke="#fff" stroke-width="4"/><circle cx="170" cy="300" r="40" fill="none" stroke="#10291F" stroke-width="3" stroke-dasharray="8 6"/></svg>
+      <span class="tag" data-bn="৯টি · নমুনা" data-en="9 · sample">9</span>
+    </div>
+    <div class="l-radar-copy">
+      <h2 data-bn="পাশের গ্রামে রোগ ধরা পড়লে, আপনি আগেই জানবেন" data-en="If disease shows up in the next village, you will know first">…</h2>
+      <p data-bn="রোগ রাডার শুধু রাজি হওয়া কৃষকের স্ক্যান গুনবে, ইউনিয়ন ধরে, কারো নাম বা জমি ছাড়া। আবহাওয়ার ঝুঁকির সাথে মিলিয়ে সময়মতো সতর্ক করবে। এই ছবি নমুনা।" data-en="Disease Radar will count scans from farmers who agree, by union, with no names or fields. It will combine them with weather risk to warn you in time. This picture is a sample.">…</p>
+      <a class="link" href="#radar" data-bn="রোগ রাডার দেখুন" data-en="See Disease Radar">See Disease Radar</a>
+    </div>
+  </section>
+
+  <section id="officer" class="l-officer">
+    <div class="l-officer-in">
+      <div class="copy">
+        <h2 data-bn="কৃষক অনেক, অফিসার কম। চাষলি অনুরোধের সারি সাজিয়ে দেয়।" data-en="Many farmers, few officers. Chashly sorts the request queue.">…</h2>
+        <p data-bn="অফিসার কনসোলে কৃষকের ছবি আর প্রশ্ন আসবে আগে থেকে বাছাই করা অবস্থায়, জরুরিটা উপরে। এক ক্লিকে উত্তর, ফোন, বা পুরো ইউনিয়নে এসএমএস সতর্কবার্তা।" data-en="In the officer console, photos and questions arrive pre-sorted with the urgent ones on top. One click to reply, call, or send an SMS alert to a whole union.">…</p>
+        <div class="two"><span data-bn="কৃষি অফিস, এনজিও ও সমবায়ের জন্য মাসিক আসন" data-en="Monthly seats for agriculture offices, NGOs and cooperatives">…</span><span data-bn="কৃষকের জন্য সবসময় বিনামূল্যে" data-en="Always free for farmers">…</span></div>
+        <a class="btn amber" href="#console" data-bn="অফিসার কনসোল দেখুন" data-en="See the officer console">See the officer console</a>
+      </div>
+      <div class="queue" id="l-queue"></div>
+    </div>
+  </section>
+
+  <section class="l-trust">
+    <div><b data-bn="কতটা নিশ্চিত, সবসময় বলে" data-en="Always says how sure it is">…</b><p data-bn="প্রতিটা সংখ্যার পাশে লেখা থাকে এটা আপনার দেওয়া, উপগ্রহে মাপা, নাকি আনুমানিক।" data-en="Next to each number it says whether you entered it, a satellite measured it, or it is an estimate.">…</p></div>
+    <div><b data-bn="ওষুধ বেচে না" data-en="Does not sell medicine">…</b><p data-bn="শুধু অনুমোদিত উপাদানের নাম বলে, মাত্রা লেবেল দেখে। দোকানের তালিকায় থাকা মানে সুপারিশ নয়।" data-en="It names only approved ingredients and says to follow the label dose. A shop in the list is not a recommendation.">…</p></div>
+    <div><b data-bn="অফিসারের পথ খোলা" data-en="Always a path to an officer">…</b><p data-bn="ফল অনিশ্চিত বা ক্ষতি বেশি হলে সবার আগে আসে “অফিসারকে দেখান” বোতাম।" data-en="If the result is uncertain or the damage is high, the “Show an officer” button comes first.">…</p></div>
+  </section>
+
+  <footer class="l-foot">
+    <div><b>চাষলি · Chashly</b><p data-bn="টিম NeuroNex, Aethermind 2026। জাতিসংঘের টেকসই উন্নয়ন লক্ষ্য ২.৪: টেকসই খাদ্য উৎপাদন ও জলবায়ু-সহনশীল কৃষি।" data-en="Team NeuroNex, Aethermind 2026. UN SDG target 2.4: sustainable food production and resilient agriculture.">…</p><p class="small" data-bn="এটি প্রথম রাউন্ডের স্থির মকআপ। সব তথ্য নমুনা। ব্যাকএন্ড ও এআই ১১ ডিসেম্বরের পর তৈরি হবে।" data-en="This is the Round 1 static mockup. All data is sample data. Backend and AI are built after 11 December.">…</p></div>
+    <div class="links"><a href="#about" data-bn="তথ্য, উৎস ও গোপনীয়তা" data-en="Data, sources and privacy">Data, sources and privacy</a><a href="https://github.com/ArmanAhmedMiraj/Chashly" target="_blank" rel="noopener">GitHub · Apache 2.0</a></div>
+  </footer>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app">
+  <aside class="side" id="side">
+    <a class="brand dark" href="#landing"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c10 3 16 11 15 20-1 8-8 14-15 14S6 31 5 23C4 14 10 6 20 3z" fill="#F3A712"/><path d="M20 9v26" stroke="#0C4129" stroke-width="2.4" stroke-dasharray="4 3"/><path d="M20 19l7-6M20 26l-7-6" stroke="#0C4129" stroke-width="2.4" stroke-linecap="round"/></svg><b>চাষলি</b></a>
+    <nav id="nav" aria-label="App"></nav>
+    <div class="side-foot">
+      <span class="seg lang"><button type="button" class="lang-bn">বাংলা</button><button type="button" class="lang-en">English</button></span>
+      <p class="mock-note" data-bn="প্রথম রাউন্ডের নমুনা। এখানের সব সংখ্যা ও ফলাফল উদাহরণ মাত্র।" data-en="Round 1 mockup. Every number and result here is sample data.">…</p>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="stage">
+    <header class="top">
+      <button id="menu" type="button" aria-label="Menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <label class="field-pick"><span data-bn="আমার জমি" data-en="My field">My field</span><select id="field"></select></label>
+      <button type="button" class="btn ghost sm" data-nb="gps"><svg class="ic sm"><use href="#i-pin"/></svg><span data-bn="আমার অবস্থান" data-en="My location">My location</span></button>
+      <span class="chip sample" data-bn="নমুনা তথ্য" data-en="Sample data">Sample data</span>
+    </header>
+
+    <main id="main">
 
 <!-- HOME -->
 <section class="view" id="v-home">
   <div class="hero">
-    <div>
-      <h1 data-t="home_h">Your field today</h1>
-      <p id="home-sub"></p>
-    </div>
-    <a class="btn big" href="#doctor" data-t="home_cta">Check a sick plant</a>
+    <div><h1 data-bn="আজ আপনার জমির অবস্থা" data-en="Your field today">…</h1><p id="home-sub" class="muted"></p></div>
+    <a class="btn amber big" href="#doctor"><svg class="ic"><use href="#i-camera"/></svg><span data-bn="অসুস্থ গাছ দেখান" data-en="Check a sick plant">Check a sick plant</span></a>
   </div>
   <div class="grid3">
     <article class="card verdict" id="home-spray"></article>
     <article class="card" id="home-risk"></article>
     <article class="card" id="home-irr"></article>
   </div>
-  <h2 data-t="week_h">Next 7 days</h2>
+  <h2 data-bn="আগামী ৭ দিন" data-en="Next 7 days">…</h2>
   <div class="week" id="week"></div>
-  <h2 data-t="what_h">What Chashly does</h2>
-  <div class="grid3 tiles">
-    <a class="tile" href="#doctor"><b data-t="t1h">Photo diagnosis</b><span data-t="t1p">Take a photo of a leaf and get the disease name and treatment in Bangla.</span></a>
-    <a class="tile" href="#spray"><b data-t="t2h">Spray or wait</b><span data-t="t2p">Uses the rain and wind forecast so you do not waste money on a spray that washes off.</span></a>
-    <a class="tile" href="#risk"><b data-t="t3h">Early alerts</b><span data-t="t3p">Warns you when weather makes blast or blight likely, before you see leaves turn.</span></a>
-    <a class="tile" href="#suit"><b data-t="t4h">Crop and soil fit</b><span data-t="t4p">Matches your soil and weather to crops that will do well.</span></a>
-    <a class="tile" href="#irrigation"><b data-t="t5h">Irrigation plan</b><span data-t="t5p">Tells you if you need to water today and how much.</span></a>
-    <a class="tile" href="#market"><b data-t="t6h">Shops and prices</b><span data-t="t6p">Finds nearby shops that sell the treatment you need and shows today's prices.</span></a>
-  </div>
+  <h2 data-bn="আজকের সতর্কবার্তা" data-en="Alerts today">…</h2>
+  <div class="grid3" id="home-alerts"></div>
 </section>
 
-<!-- PLANT DOCTOR -->
+<!-- DOCTOR -->
 <section class="view" id="v-doctor">
-  <h1 data-t="doc_h">Plant Doctor</h1>
-  <p class="lead" data-t="doc_p">Pick a crop, add a clear photo of one sick leaf, and press Check.</p>
+  <h1 data-bn="গাছের ডাক্তার" data-en="Plant Doctor">…</h1>
+  <p class="lead" data-bn="ফসল বেছে নিন, একটি অসুস্থ পাতার পরিষ্কার ছবি দিন, তারপর ‘দেখুন’ চাপুন।" data-en="Pick a crop, add a clear photo of one sick leaf, and press Check.">…</p>
   <div class="doc-grid">
     <div class="card">
-      <h3>1. <span data-t="doc_s1">Crop</span></h3>
+      <h3><span class="n">1</span><span data-bn="ফসল" data-en="Crop">Crop</span></h3>
       <div class="chips" id="doc-crops"></div>
-      <h3>2. <span data-t="doc_s2">Photo</span></h3>
+      <h3><span class="n">2</span><span data-bn="ছবি" data-en="Photo">Photo</span></h3>
+      <ul class="tips"><li data-bn="একটি পাতা, কাছ থেকে" data-en="One leaf, close up">One leaf</li><li data-bn="দিনের আলোয়" data-en="In daylight">Daylight</li><li data-bn="ঝাপসা নয়" data-en="Not blurry">Sharp</li></ul>
       <label class="drop" id="drop">
         <input type="file" accept="image/*" capture="environment" id="photo">
-        <span id="drop-text" data-t="doc_drop">Tap to take or choose a photo</span>
+        <svg class="ic xl"><use href="#i-camera"/></svg>
+        <span id="drop-text" data-bn="ছবি তুলতে বা বেছে নিতে এখানে চাপুন" data-en="Tap to take or choose a photo">Tap to take or choose a photo</span>
         <img id="preview" alt="" hidden>
       </label>
-      <p class="small" data-t="doc_or">No photo handy? Try a sample leaf:</p>
+      <p class="small" data-bn="ছবি না থাকলে নমুনা পাতা বেছে নিন:" data-en="No photo handy? Try a sample leaf:">…</p>
       <div class="samples" id="samples"></div>
-      <button class="btn big full" id="check" type="button" data-t="doc_check">Check</button>
-      <p class="small warn" data-t="doc_mock">Mockup: the result below is a pre-written sample case. The real diagnosis model is built after December 11.</p>
+      <button class="btn amber big full" id="check" type="button" data-bn="দেখুন" data-en="Check">Check</button>
+      <p class="small warn" data-bn="নমুনা: ফলাফল আগে থেকে লেখা। আসল রোগ-চেনার মডেল ১১ ডিসেম্বরের পর তৈরি হবে।" data-en="Mockup: the result is a pre-written sample case. The real diagnosis model is built after 11 December.">…</p>
     </div>
-    <div class="card result" id="result" aria-live="polite">
-      <div class="empty">
-        <svg viewBox="0 0 120 120" width="96" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#eaf3f1"/><path d="M60 24c20 6 30 22 26 40-3 14-16 22-26 22S37 78 34 64c-4-18 6-34 26-40z" fill="#9cc58a"/><path d="M60 34v46" stroke="#1f4d3a" stroke-width="3" fill="none"/></svg>
-        <p data-t="doc_empty">Your result will appear here.</p>
-      </div>
-    </div>
+    <div class="card result" id="result" aria-live="polite"></div>
   </div>
 </section>
 
 <!-- SPRAY -->
 <section class="view" id="v-spray">
-  <h1 data-t="sp_h">Spray or wait</h1>
-  <p class="lead" data-t="sp_p">A spray needs about 6 dry hours and light wind. This page checks the next 24 hours.</p>
+  <h1 data-bn="স্প্রে করুন নাকি অপেক্ষা" data-en="Spray or wait">…</h1>
+  <p class="lead" data-bn="স্প্রের পর প্রায় ৬ ঘণ্টা শুকনো আবহাওয়া ও কম বাতাস দরকার। এখানে আগামী ২৪ ঘণ্টা দেখা হয়েছে।" data-en="A spray needs about 6 dry hours and light wind. This page checks the next 24 hours.">…</p>
   <article class="card verdict big" id="sp-verdict"></article>
-  <div class="card"><h3 data-t="sp_tl">Next 24 hours</h3><div class="timeline" id="sp-timeline"></div>
-    <p class="small"><span class="dot ok"></span> <span data-t="sp_ok">Good to spray</span> <span class="dot no"></span> <span data-t="sp_no">Rain or wind too high</span></p></div>
+  <div class="card"><h3 data-bn="আগামী ২৪ ঘণ্টা" data-en="Next 24 hours">…</h3><div class="timeline" id="sp-timeline"></div>
+    <p class="small legend"><span class="sw ok"></span><span data-bn="স্প্রে করা যাবে" data-en="Good to spray">…</span><span class="sw no"></span><span data-bn="বৃষ্টি বা বাতাস বেশি" data-en="Rain or wind too high">…</span></p>
+    <p class="small muted" data-bn="নিয়ম: বৃষ্টির সম্ভাবনা ৩০%-এর কম এবং বাতাস ১৫ কিমি/ঘণ্টার কম, পরপর দুই ৩-ঘণ্টার ঘরে।" data-en="Rule: rain chance under 30% and wind under 15 km/h, for two 3-hour blocks in a row.">…</p></div>
 </section>
 
 <!-- RISK -->
 <section class="view" id="v-risk">
-  <h1 data-t="rk_h">Disease alerts</h1>
-  <p class="lead" data-t="rk_p">Move the sliders to see how weather changes the risk for each crop.</p>
+  <h1 data-bn="রোগের সতর্কতা" data-en="Disease alerts">…</h1>
+  <p class="lead" data-bn="স্লাইডার সরিয়ে দেখুন আবহাওয়া বদলালে প্রতিটি ফসলের ঝুঁকি কেমন হয়।" data-en="Move the sliders to see how weather changes the risk for each crop.">…</p>
   <div class="card ctrl">
-    <label><span data-t="rk_t">Temperature</span> <b id="rk-tv"></b><input type="range" id="rk-t" min="8" max="38" value="24"></label>
-    <label><span data-t="rk_hm">Humidity</span> <b id="rk-hv"></b><input type="range" id="rk-h" min="30" max="100" value="88"></label>
+    <label><span data-bn="তাপমাত্রা" data-en="Temperature">…</span> <b id="rk-tv"></b><input type="range" id="rk-t" min="8" max="38" value="24"></label>
+    <label><span data-bn="আর্দ্রতা" data-en="Humidity">…</span> <b id="rk-hv"></b><input type="range" id="rk-h" min="30" max="100" value="88"></label>
   </div>
   <div class="grid3" id="rk-cards"></div>
-  <div class="row"><button type="button" class="btn alt" data-nb="sms" data-t="sms_btn">Get these alerts by SMS</button></div>
+  <div class="row"><button type="button" class="btn amber" data-nb="sms" data-bn="এই সতর্কতা এসএমএসে পান" data-en="Get these alerts by SMS">SMS</button></div>
 </section>
 
 <!-- SUITABILITY -->
 <section class="view" id="v-suit">
-  <h1 data-t="su_h">What to grow</h1>
-  <p class="lead" data-t="su_p">Adjust your soil and weather. Crops are ranked by how well they fit.</p>
+  <h1 data-bn="কোন ফসল মানাবে" data-en="What to grow">…</h1>
+  <p class="lead" data-bn="মাটি ও আবহাওয়া বদলান। ফসলগুলো মিল অনুযায়ী সাজানো হবে।" data-en="Adjust your soil and weather. Crops are ranked by how well they fit.">…</p>
   <div class="card ctrl">
     <label><span>Soil pH</span> <b id="su-phv"></b><input type="range" id="su-ph" min="40" max="90" value="62"></label>
-    <label><span data-t="su_temp">Average temperature</span> <b id="su-tv"></b><input type="range" id="su-t" min="8" max="38" value="24"></label>
-    <label><span data-t="su_rain">Yearly rain</span> <b id="su-rv"></b><input type="range" id="su-r" min="200" max="3200" step="50" value="1800"></label>
+    <label><span data-bn="গড় তাপমাত্রা" data-en="Average temperature">…</span> <b id="su-tv"></b><input type="range" id="su-t" min="8" max="38" value="24"></label>
+    <label><span data-bn="বছরে বৃষ্টি" data-en="Yearly rain">…</span> <b id="su-rv"></b><input type="range" id="su-r" min="200" max="3200" step="50" value="1800"></label>
   </div>
   <div class="card" id="su-list"></div>
 </section>
 
 <!-- ROTATION -->
 <section class="view" id="v-rotation">
-  <h1 data-t="ro_h">Crop rotation</h1>
-  <p class="lead" data-t="ro_p">Pick the crop you grow now. Chashly suggests the next three seasons.</p>
+  <h1 data-bn="পরের মৌসুম" data-en="Next seasons">…</h1>
+  <p class="lead" data-bn="এখন যে ফসল চাষ করছেন তা বেছে নিন। চাষলি পরের তিন মৌসুমের পরামর্শ দেবে।" data-en="Pick the crop you grow now. Chashly suggests the next three seasons.">…</p>
   <div class="chips" id="ro-crops"></div>
   <div class="grid3" id="ro-plan"></div>
 </section>
 
 <!-- IRRIGATION -->
 <section class="view" id="v-irrigation">
-  <h1 data-t="ir_h">Irrigation plan</h1>
-  <p class="lead" data-t="ir_p">Water today only if the soil has lost enough moisture.</p>
+  <h1 data-bn="সেচ" data-en="Irrigation">…</h1>
+  <p class="lead" data-bn="মাটি যথেষ্ট শুকালে তবেই আজ সেচ দিন।" data-en="Water today only if the soil has lost enough moisture.">…</p>
   <div class="card ctrl">
-    <label><span data-t="ir_stage">Crop stage</span>
-      <select id="ir-stage">
-        <option value="0.5" data-t="ir_s1">Young plant</option>
-        <option value="1.05" selected data-t="ir_s2">Growing fast</option>
-        <option value="0.8" data-t="ir_s3">Ripening</option>
-      </select></label>
-    <label><span data-t="ir_days">Days since last watering</span> <b id="ir-dv"></b><input type="range" id="ir-d" min="0" max="10" value="4"></label>
+    <label><span data-bn="ফসলের অবস্থা" data-en="Crop stage">…</span>
+      <select id="ir-stage"><option value="0.5" data-bn="চারা" data-en="Young plant">Young plant</option><option value="1.05" selected data-bn="দ্রুত বাড়ছে" data-en="Growing fast">Growing fast</option><option value="0.8" data-bn="পাকার সময়" data-en="Ripening">Ripening</option></select></label>
+    <label><span data-bn="শেষ সেচের পর কত দিন" data-en="Days since last watering">…</span> <b id="ir-dv"></b><input type="range" id="ir-d" min="0" max="10" value="4"></label>
   </div>
   <article class="card verdict big" id="ir-verdict"></article>
-  <div class="card"><h3 data-t="ir_chart">Soil water lost since last watering (mm)</h3><div class="bars" id="ir-bars"></div></div>
+  <div class="card"><h3 data-bn="শেষ সেচের পর মাটি থেকে হারানো পানি (মিমি)" data-en="Soil water lost since last watering (mm)">…</h3><div class="bars" id="ir-bars"></div></div>
 </section>
 
 <!-- MAP -->
 <section class="view" id="v-map">
-  <h1 data-t="mp_h">Field map</h1>
-  <p class="lead" data-t="mp_p">Tap a zone of the field to see its moisture and plant health. The picture is illustrative.</p>
+  <h1 data-bn="ম্যাপ ও সীমানা" data-en="Map and boundary">…</h1>
+  <p class="lead" data-bn="জমির একটি অংশে চাপুন, আর্দ্রতা ও গাছের স্বাস্থ্য দেখুন। ছবিটি উদাহরণ।" data-en="Tap a zone of the field to see its moisture and plant health. The picture is illustrative.">…</p>
   <div class="map-grid">
     <div class="card map-card">
       <svg id="fieldmap" viewBox="0 0 400 300" role="img" aria-label="Field zones">
-        <rect width="400" height="300" fill="#dfe9d2"/>
-        <path d="M0 250 C80 230 120 270 200 255 S340 235 400 255 V300 H0Z" fill="#a9cfd8"/>
-        <g id="zones">
-          <path data-z="A" d="M60 60 L210 40 L230 140 L80 160Z" fill="#6aa84f"/>
-          <path data-z="B" d="M210 40 L340 70 L330 170 L230 140Z" fill="#c9b83f"/>
-          <path data-z="C" d="M80 160 L230 140 L330 170 L300 225 L100 215Z" fill="#8bb85f"/>
-        </g>
-        <path d="M60 60 L210 40 L340 70 L330 170 L300 225 L100 215 L80 160Z" fill="none" stroke="#1f4d3a" stroke-width="3" stroke-dasharray="7 5"/>
-        <text x="130" y="105" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">A</text>
-        <text x="270" y="105" font-size="18" font-weight="700" fill="#3b3410" text-anchor="middle">B</text>
-        <text x="200" y="190" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+        <rect width="400" height="300" fill="#dfe9d2"/><path d="M0 250 C80 230 120 270 200 255 S340 235 400 255 V300 H0Z" fill="#a9cfd8"/>
+        <g id="zones"><path data-z="A" d="M60 60 L210 40 L230 140 L80 160Z" fill="#5E9A4A"/><path data-z="B" d="M210 40 L340 70 L330 170 L230 140Z" fill="#D9B53F"/><path data-z="C" d="M80 160 L230 140 L330 170 L300 225 L100 215Z" fill="#8bb85f"/></g>
+        <path d="M60 60 L210 40 L340 70 L330 170 L300 225 L100 215 L80 160Z" fill="none" stroke="#0C4129" stroke-width="3" stroke-dasharray="7 5"/>
+        <text x="130" y="105" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">A</text><text x="270" y="105" font-size="18" font-weight="700" fill="#3b3410" text-anchor="middle">B</text><text x="200" y="190" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">C</text>
       </svg>
     </div>
-    <div><div class="card" id="zone-info"></div><div class="row"><button type="button" class="btn ghost" data-nb="draw" data-t="draw_btn">Draw my own field boundary</button><button type="button" class="btn ghost" data-nb="sat" data-t="sat_btn">Show satellite view</button></div></div>
+    <div><div class="card" id="zone-info"></div>
+      <div class="row"><button type="button" class="btn ghost" data-nb="draw" data-bn="নিজের জমির সীমানা আঁকুন" data-en="Draw my own field boundary">Draw</button><button type="button" class="btn ghost" data-nb="sat" data-bn="স্যাটেলাইট ছবি দেখুন" data-en="Show satellite view">Satellite</button></div></div>
   </div>
 </section>
 
 <!-- MARKET -->
 <section class="view" id="v-market">
-  <h1 data-t="mk_h">Shops and prices</h1>
-  <p class="lead" data-t="mk_p">Shops near your field that sell what you need.</p>
+  <h1 data-bn="দোকান ও দাম" data-en="Shops and prices">…</h1>
+  <p class="lead" data-bn="আপনার জমির কাছের যে দোকানে দরকারি জিনিস পাওয়া যায়। দোকানের তালিকা সুপারিশ নয়।" data-en="Shops near your field that sell what you need. A listing is not a recommendation.">…</p>
   <div class="chips" id="mk-filter"></div>
   <div class="mk-grid">
     <div class="card"><div id="mk-shops"></div></div>
-    <div class="card"><h3 data-t="mk_pr">Today's prices (BDT per kg)</h3><div id="mk-prices"></div></div>
+    <div class="card"><h3 data-bn="আজকের দাম (টাকা/কেজি)" data-en="Today's prices (BDT per kg)">…</h3><div id="mk-prices"></div></div>
   </div>
 </section>
 
 <!-- ASSISTANT -->
 <section class="view" id="v-assistant">
-  <h1 data-t="as_h">Ask Chashly</h1>
-  <p class="lead" data-t="as_p">Ask a farming question in Bangla or English. Sample replies only in this mockup.</p>
-  <div class="card chat">
-    <div class="msgs" id="msgs" aria-live="polite"></div>
-    <div class="chips" id="as-chips"></div>
-    <form id="as-form"><input id="as-in" autocomplete="off" aria-label="Question"><button class="btn" type="submit" data-t="as_send">Send</button></form>
-  </div>
+  <h1 data-bn="চাষলিকে জিজ্ঞেস করুন" data-en="Ask Chashly">…</h1>
+  <p class="lead" data-bn="বাংলা বা ইংরেজিতে প্রশ্ন করুন। এই নমুনায় উত্তরগুলো আগে থেকে লেখা।" data-en="Ask a farming question in Bangla or English. Sample replies only in this mockup.">…</p>
+  <div class="card chat"><div class="msgs" id="msgs" aria-live="polite"></div><div class="chips" id="as-chips"></div>
+    <form id="as-form"><input id="as-in" autocomplete="off" aria-label="Question"><button class="btn" type="submit" data-bn="পাঠান" data-en="Send">Send</button></form></div>
 </section>
 
 <!-- HISTORY -->
 <section class="view" id="v-history">
-  <h1 data-t="hi_h">My scans</h1>
-  <p class="lead" data-t="hi_p">Your saved results stay on this phone only.</p>
+  <h1 data-bn="আমার স্ক্যান" data-en="My scans">…</h1>
+  <p class="lead" data-bn="সংরক্ষিত ফলাফল শুধু এই ফোনেই থাকে।" data-en="Your saved results stay on this phone only.">…</p>
   <div id="hi-list"></div>
-  <div class="row"><button type="button" class="btn ghost" data-nb="sync" data-t="sync_btn">Back up my scans to my account</button></div>
+  <div class="row"><button type="button" class="btn ghost" data-nb="sync" data-bn="স্ক্যান অ্যাকাউন্টে জমা রাখুন" data-en="Back up my scans to my account">Back up</button></div>
 </section>
 
-</main>
+<!-- SOIL -->
+<section class="view" id="v-soil">
+  <h1 data-bn="মাটি" data-en="Soil">…</h1>
+  <p class="lead" data-bn="মাটির গঠন ও pH। এগুলো আনুমানিক, তাই মাটি পরীক্ষা করিয়ে নিন।" data-en="Soil texture and pH. These are estimates, so test your soil too.">…</p>
+  <div class="grid3"><article class="card" id="soil-main"></article><article class="card" id="soil-bars"></article><article class="card" id="soil-note"></article></div>
+</section>
 
-<!-- expert handoff -->
-<dialog id="expert">
-  <form method="dialog" id="expert-form">
-    <h3 data-t="ex_h">Ask an agriculture officer</h3>
-    <p class="small" data-t="ex_p">Your scan and photo would be shared with the officer.</p>
-    <label><span data-t="ex_n">Your name</span><input required id="ex-name"></label>
-    <label><span data-t="ex_ph">Phone number</span><input required inputmode="tel" id="ex-phone"></label>
-    <label><span data-t="ex_note">What worries you?</span><textarea id="ex-note" rows="3"></textarea></label>
-    <p class="small warn" data-t="ex_mock">Mockup: nothing is sent anywhere.</p>
-    <div class="row"><button class="btn ghost" value="cancel" formnovalidate data-t="ex_cancel">Cancel</button><button class="btn" id="ex-send" value="ok" data-t="ex_send">Send request</button></div>
-  </form>
-</dialog>
-<dialog id="nb">
-  <form method="dialog">
-    <span class="pill" data-t="nb_pill">Not built yet</span>
-    <h3 id="nb-h" style="margin-top:10px"></h3>
-    <p id="nb-p"></p>
-    <p class="small" data-t="nb_when">This part needs the backend, which the rules let us write from 11 December 12:00 PM. It will be deployed in the build round.</p>
-    <div class="row"><button class="btn" data-t="nb_ok">OK, understood</button></div>
-  </form>
-</dialog>
+<!-- WEATHER -->
+<section class="view" id="v-weather">
+  <h1 data-bn="আবহাওয়া" data-en="Weather">…</h1>
+  <p class="lead" data-bn="জমির আবহাওয়া: আজ, সামনের দিনগুলো আর মৌসুমের ধারা।" data-en="Weather for your field: today, the days ahead and the seasonal pattern.">…</p>
+  <div class="chips" id="wx-tabs"></div>
+  <div class="card" id="wx-body"></div>
+</section>
+
+<!-- HAZARDS -->
+<section class="view" id="v-hazards">
+  <h1 data-bn="দুর্যোগ ও নদী" data-en="Hazards and rivers">…</h1>
+  <p class="lead" data-bn="বন্যা, ঝড় ও নদীর পানির খবর। নিচের তালিকা নমুনা।" data-en="Flood, storm and river-level news. The list below is a sample.">…</p>
+  <div id="hz-list"></div>
+</section>
+
+<!-- SATELLITE -->
+<section class="view" id="v-satellite">
+  <h1 data-bn="উপগ্রহের চোখে" data-en="Through satellite eyes">…</h1>
+  <p class="lead" data-bn="সবুজভাব ও মাটির আর্দ্রতা, জমির অংশ ধরে। সংখ্যাগুলো নমুনা।" data-en="Greenness and soil moisture by zone. The numbers are samples.">…</p>
+  <div class="grid3" id="sat-cards"></div>
+  <div class="row"><button type="button" class="btn ghost" data-nb="sat" data-bn="আসল স্যাটেলাইট ছবি দেখুন" data-en="Show real satellite imagery">Real imagery</button></div>
+</section>
+
+<!-- RADAR -->
+<section class="view" id="v-radar">
+  <h1 data-bn="রোগ রাডার" data-en="Disease Radar">…</h1>
+  <p class="lead" data-bn="ইউনিয়ন ধরে রোগের স্ক্যান, কারো নাম ছাড়া। এই মানচিত্র নমুনা, আসল তথ্য পরে আসবে।" data-en="Disease scans by union, with no names. This map is a sample. Real data comes later.">…</p>
+  <div class="map-grid">
+    <div class="card map-card"><svg viewBox="0 0 520 400" id="radar-map" role="img" aria-label="Disease map by union (sample)"></svg></div>
+    <div class="card" id="radar-info"></div>
+  </div>
+  <div class="row"><button type="button" class="btn ghost" data-nb="radar" data-bn="আমার স্ক্যান রাডারে যোগ করুন" data-en="Share my scans with the radar">Share</button></div>
+</section>
+
+<!-- OFFICER (farmer side) -->
+<section class="view" id="v-officer">
+  <h1 data-bn="কৃষি অফিসার" data-en="Agriculture officer">…</h1>
+  <p class="lead" data-bn="ছবি ও প্রশ্ন পাঠান, উত্তর এখানে পাবেন। এখনো তৈরি হয়নি, নিচে দেখানো হয়েছে কেমন হবে।" data-en="Send a photo and a question, and the reply comes here. Not built yet, shown below as it will look.">…</p>
+  <div class="grid3"><article class="card" id="off-thread"></article>
+  <article class="card"><h3 data-bn="নতুন অনুরোধ" data-en="New request">…</h3><p class="muted" data-bn="গাছের ডাক্তারের ফলাফল থেকে ‘কর্মকর্তাকে জিজ্ঞেস করুন’ চাপুন।" data-en="Press “Ask an officer” on a Plant Doctor result.">…</p><a class="btn amber" href="#doctor" data-bn="গাছের ডাক্তারে যান" data-en="Go to Plant Doctor">Go</a></article></div>
+</section>
+
+<!-- CONSOLE -->
+<section class="view" id="v-console">
+  <h1 data-bn="অফিসার কনসোল" data-en="Officer console">…</h1>
+  <p class="lead" data-bn="কৃষি অফিস, এনজিও ও সমবায়ের জন্য। নমুনা অনুরোধের তালিকা।" data-en="For agriculture offices, NGOs and cooperatives. A sample request queue.">…</p>
+  <div class="console">
+    <div class="card"><div class="queue" id="con-queue"></div></div>
+    <div class="card" id="con-detail"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+  <h1 data-bn="তথ্য, উৎস ও গোপনীয়তা" data-en="Data, sources and privacy">…</h1>
+  <div class="grid3">
+    <article class="card"><h3 data-bn="এই সংস্করণ" data-en="This version">…</h3><p data-bn="প্রথম রাউন্ডের স্থির মকআপ। সব সংখ্যা, ফলাফল, দোকান ও দাম নমুনা। ব্যাকএন্ড ও এআই ১১ ডিসেম্বরের পর তৈরি হবে।" data-en="The Round 1 static mockup. All numbers, results, shops and prices are samples. Backend and AI are built after 11 December.">…</p></article>
+    <article class="card"><h3 data-bn="উৎস" data-en="Sources">…</h3><ul><li>FAO e-Agriculture, GEOPOTATO</li><li>ITU e-Agriculture Bangladesh</li><li>theglobaleconomy.com (ILO)</li><li>BSS, Google Play listings</li></ul></article>
+    <article class="card"><h3 data-bn="গোপনীয়তা ও এআই" data-en="Privacy and AI">…</h3><p data-bn="ছবি আপনার ব্রাউজারেই থাকে, কোথাও পাঠানো হয় না। কোড লিখতে এআই সহায়ক ব্যবহার হয়েছে। লাইসেন্স Apache 2.0।" data-en="Photos stay in your browser and are not sent anywhere. An AI coding assistant helped write the code. Licensed Apache 2.0.">…</p></article>
+  </div>
+</section>
+
+    </main>
+  </div>
+
+  <nav class="tabbar" aria-label="Quick">
+    <a href="#home" data-view="home"><svg class="ic"><use href="#i-home"/></svg><span data-bn="আজ" data-en="Today">Today</span></a>
+    <a href="#spray" data-view="spray"><svg class="ic"><use href="#i-rain"/></svg><span data-bn="স্প্রে" data-en="Spray">Spray</span></a>
+    <a href="#doctor" data-view="doctor" class="mid"><svg class="ic"><use href="#i-camera"/></svg><span data-bn="ডাক্তার" data-en="Doctor">Doctor</span></a>
+    <a href="#market" data-view="market"><svg class="ic"><use href="#i-shop"/></svg><span data-bn="দোকান" data-en="Shops">Shops</span></a>
+    <button type="button" id="more"><svg class="ic"><use href="#i-menu"/></svg><span data-bn="আরও" data-en="More">More</span></button>
+  </nav>
+</div>
+
+<dialog id="expert"><form method="dialog" id="expert-form">
+  <h3 data-bn="কৃষি অফিসারকে জিজ্ঞেস করুন" data-en="Ask an agriculture officer">…</h3>
+  <p class="small" data-bn="আপনার স্ক্যান ও ছবি কর্মকর্তার কাছে যাবে।" data-en="Your scan and photo would be shared with the officer.">…</p>
+  <label><span data-bn="আপনার নাম" data-en="Your name">…</span><input required id="ex-name"></label>
+  <label><span data-bn="ফোন নম্বর" data-en="Phone number">…</span><input required inputmode="tel" id="ex-phone"></label>
+  <label><span data-bn="কী নিয়ে চিন্তায় আছেন?" data-en="What worries you?">…</span><textarea id="ex-note" rows="3"></textarea></label>
+  <p class="small warn" data-bn="নমুনা: কোথাও কিছু পাঠানো হয় না।" data-en="Mockup: nothing is sent anywhere.">…</p>
+  <div class="row"><button class="btn ghost" value="cancel" formnovalidate data-bn="বাতিল" data-en="Cancel">Cancel</button><button class="btn amber" id="ex-send" value="ok" data-bn="অনুরোধ পাঠান" data-en="Send request">Send</button></div>
+</form></dialog>
+
+<dialog id="nb"><form method="dialog">
+  <span class="pill" data-bn="এখনো তৈরি হয়নি" data-en="Not built yet">Not built yet</span>
+  <h3 id="nb-h" style="margin-top:10px"></h3><p id="nb-p"></p>
+  <p class="small muted" data-bn="এই অংশে ব্যাকএন্ড লাগে। নিয়ম অনুযায়ী ১১ ডিসেম্বর দুপুর ১২টার পর তা তৈরি হবে এবং বিল্ড রাউন্ডে চালু করা হবে।" data-en="This part needs the backend, which the rules let us write from 11 December 12:00 PM. It will be deployed in the build round.">…</p>
+  <div class="row"><button class="btn amber" data-bn="বুঝেছি" data-en="OK, understood">OK</button></div>
+</form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="data.js"></script>

@@ -7,121 +7,130 @@ Team NeuroNex · Aethermind 2026 National Innovation Challenge · Category: Agro
 
 > **Round 1 status.** This repository contains only the static frontend mockup and documentation, as the Round 1 rules require. Every screen works in the browser on built-in sample data. Anything that needs a backend, a database, an outside service or the AI model shows a **"Not built yet"** notice. Those parts will be written fresh in this repository from 11 December 2026, 12:00 PM, and deployed in the build round.
 
-![Chashly home screen](docs/screenshots/01-home.png)
+![Chashly landing page](docs/screenshots/01-landing-top.png)
 
 ## The problem
 
-Farmers lose crops to diseases such as potato late blight and rice blast. They often notice late, cannot name the disease from a leaf, and spray at the wrong time so rain washes the medicine off. Agriculture officers are far away and few.
+Farmers lose crops to diseases such as potato late blight and rice blast. They often notice late, cannot name the disease from a leaf, and spray at the wrong time so rain washes the medicine off. Agriculture officers are far away.
 
 - Late blight is the main potato disease in Bangladesh, with estimated yearly yield losses of 25 to 57 percent (FAO e-Agriculture, GEOPOTATO project).
 - About 45 percent of Bangladesh's workers are in agriculture (2025 labour data).
-- The national Krishi Call Centre (16123) is the main free advice line and works office hours.
+- The national Krishi Call Centre (16123) is the main free advice line and works office hours (ITU e-Agriculture Bangladesh).
 
-## What a judge can try in the mockup
+## Try it in two minutes
 
-Open the live link and follow this path. It takes about two minutes.
+1. Open the live link. Press **Open the app**.
+2. **Plant Doctor.** Press a sample leaf, press **Check**, read the diagnosis, then press **Save this scan**.
+3. **Spray or wait.** See if the forecast allows a spray. Change the field in the top bar and watch the verdict change.
+4. **Disease alerts.** Drag the humidity and temperature sliders.
+5. Switch between **বাংলা** and **English** with the language buttons.
+6. Press any button with a notice, such as **My location**. It explains what will be built later.
 
-1. **Plant Doctor.** Press a sample leaf, press **Check**, read the diagnosis, then press **Save this scan**.
-2. **Spray or wait.** See whether the forecast allows a spray. Change the field in the top bar and watch the verdict change.
-3. **Disease alerts.** Drag the humidity and temperature sliders and watch the risk change.
-4. Switch the language between **বাংলা** and **English** with the buttons at the bottom of the menu.
-5. Press any button marked with a notice, such as **Use my location**. It explains what will be built later.
+## Design
+
+The interface is mobile-first and Bangla-first.
+
+- **Look:** deep paddy green, turmeric amber and a warm paper background, with Anek Bangla headings and Hind Siliguri text.
+- **Readability in sunlight:** high-contrast text, large type, buttons at least 48 px tall, and icons paired with words.
+- **Never colour alone:** every risk, severity and spray verdict also says its meaning in words.
+- **Navigation:** the app is organised around the five questions a farmer asks, and a bottom tab bar on phones puts Today, Spray, Plant Doctor, Shops and More under the thumb.
+- **Honest labels:** every sample number says it is a sample, and every unbuilt action says "Not built yet".
 
 ## Pages, one by one
 
-### 1. Today (home)
-Shows the farmer's chosen field, today's spray verdict, disease risk for the field's crop, today's watering need and a 7-day weather strip. Three sample fields (Rangpur, Jessore, Mymensingh) change every number on the site.
+### Landing page
+Explains the product in one screen, with sourced numbers, a four-step flow, the five farmer questions, the disease radar idea, the officer console idea and trust promises.
 
-![Home](docs/screenshots/01-home.png)
+![Landing: five questions](docs/screenshots/02-landing-five-questions.png)
+![Landing: officers](docs/screenshots/03-landing-officers.png)
 
-### 2. Plant Doctor (the new main feature)
-The farmer picks a crop, adds a leaf photo or a sample leaf, and presses Check. The result shows the disease name, confidence, severity, why it happens, what to look for, natural steps, treatment, and a spray-or-wait verdict from the forecast. From here the farmer can save the scan, ask an officer, or find shops that sell the treatment.
+### What do I do today?
 
-![Plant Doctor result](docs/screenshots/02-plant-doctor-result.png)
+**Today** shows the spray verdict, disease risk, watering need, the next seven days and alerts.
+![Today](docs/screenshots/04-today.png)
 
-**Ask an officer** opens a request form:
+**Spray or wait** reads the next 24 hours of rain and wind. A spray needs about six dry hours and light wind.
+![Spray or wait](docs/screenshots/08-spray-or-wait.png)
 
-![Expert request form](docs/screenshots/03-expert-request.png)
+**Disease alerts** show weather-based risk for potato late blight, rice blast and tomato early blight.
+![Disease alerts](docs/screenshots/09-disease-alerts.png)
 
-Sending shows what is not built yet:
+**Hazards and rivers** list flood, storm and river-level news (sample).
+![Hazards](docs/screenshots/10-hazards.png)
 
-![Not built yet notice](docs/screenshots/04-not-built-notice.png)
+### What is wrong with my plant?
 
-### 3. Spray or wait
-Reads the next 24 hours of rain and wind. A spray needs about six dry hours and light wind. The page says "Spray now", "Wait, then spray at a given time", or "Do not spray in the next 24 hours".
+**Plant Doctor** is the main new feature. The farmer picks a crop, adds a leaf photo or a sample leaf and presses Check. The result shows the disease, confidence, severity, why it happens, what to look for, natural steps, treatment, a safety note and a forecast-based spray verdict.
+![Plant Doctor result](docs/screenshots/05-plant-doctor-result.png)
 
-![Spray or wait](docs/screenshots/05-spray-or-wait.png)
+**Ask an officer** opens a request form, and sending shows what is not built yet.
+![Ask an officer](docs/screenshots/06-ask-officer-form.png)
+![Not built yet notice](docs/screenshots/07-not-built-notice.png)
 
-### 4. Disease alerts
-Weather rules for potato late blight, rice blast and tomato early blight. Sliders show how temperature and humidity change the risk.
+**My scans** keep saved results in the browser.
+![My scans](docs/screenshots/11-my-scans.png)
 
-![Disease alerts](docs/screenshots/06-disease-alerts.png)
+**Disease Radar** shows scan counts by union with no names (sample).
+![Disease Radar](docs/screenshots/12-disease-radar.png)
 
-### 5. What to grow
-Ranks seven crops by how well they fit the soil pH, temperature and yearly rain.
+### How is my field?
 
-![What to grow](docs/screenshots/07-what-to-grow.png)
+**Map and boundary:** tap a zone to see moisture and plant health.
+![Map](docs/screenshots/13-map.png)
 
-### 6. Crop rotation
-Pick the crop grown now and get a three-season plan that changes crop family and adds a legume where it helps the soil.
+**Soil, Satellite view and Weather:** soil type and pH, greenness and moisture by zone, and weather for 48 hours, 7 days and the season.
+![Soil](docs/screenshots/14-soil.png)
+![Satellite](docs/screenshots/15-satellite.png)
+![Weather](docs/screenshots/16-weather.png)
 
-![Crop rotation](docs/screenshots/08-crop-rotation.png)
+### What to plant, when to water?
 
-### 7. Irrigation plan
-Estimates the water the soil has lost since the last watering and says whether to water today.
+![What to grow](docs/screenshots/17-what-to-grow.png)
+![Next seasons](docs/screenshots/18-next-seasons.png)
+![Irrigation](docs/screenshots/19-irrigation.png)
 
-![Irrigation plan](docs/screenshots/09-irrigation-plan.png)
+### Where to buy, who to ask?
 
-### 8. Field map
-Tap a zone of the sample field to see its soil moisture and plant health.
+![Shops and prices](docs/screenshots/20-shops-and-prices.png)
+![Ask Chashly](docs/screenshots/21-ask-chashly.png)
+![Agriculture officer](docs/screenshots/22-agriculture-officer.png)
 
-![Field map](docs/screenshots/10-field-map.png)
+### For agriculture offices
 
-### 9. Shops and prices
-Nearby shops that sell fungicide, sprayers, fertiliser, seed or pumps, filtered by need, plus today's sample market prices.
+**Officer console** shows a sample request queue with the urgent cases first.
+![Officer console](docs/screenshots/23-officer-console.png)
 
-![Shops and prices](docs/screenshots/11-shops-and-prices.png)
+### Data, sources and privacy
+![About](docs/screenshots/24-about.png)
 
-### 10. Ask Chashly
-A Bangla and English assistant. The mockup answers a few sample questions. Other questions show a "Not built yet" notice.
+## Bangla and phone
 
-![Ask Chashly](docs/screenshots/12-ask-chashly.png)
-
-### 11. My scans
-Saved scans stay in the browser on that phone.
-
-![My scans](docs/screenshots/13-my-scans.png)
-
-## Bangla and mobile
-
-Every screen works in Bangla and English, and the layout adapts to a phone.
-
-| Home in Bangla | Plant Doctor in Bangla |
+| Today in Bangla | Plant Doctor in Bangla |
 |---|---|
-| ![Home in Bangla](docs/screenshots/14-home-bangla.png) | ![Plant Doctor in Bangla](docs/screenshots/15-plant-doctor-bangla.png) |
+| ![Today in Bangla](docs/screenshots/25-today-bangla.png) | ![Plant Doctor in Bangla](docs/screenshots/26-plant-doctor-bangla.png) |
 
-| Phone home | Phone Plant Doctor |
-|---|---|
-| <img src="docs/screenshots/16-mobile-home.png" width="260"> | <img src="docs/screenshots/17-mobile-plant-doctor.png" width="260"> |
+![Landing in Bangla](docs/screenshots/27-landing-bangla.png)
+
+| Phone landing | Phone Today | Phone Plant Doctor | Phone menu |
+|---|---|---|---|
+| <img src="docs/screenshots/28-phone-landing.png" width="180"> | <img src="docs/screenshots/29-phone-today.png" width="180"> | <img src="docs/screenshots/30-phone-plant-doctor.png" width="180"> | <img src="docs/screenshots/31-phone-menu.png" width="180"> |
 
 ## What is real and what is not built yet
 
 | Part | In this mockup | Built from 11 December |
 |---|---|---|
-| Screens, navigation, Bangla and English | Working | Same |
+| Screens, navigation, Bangla and English, phone layout | Working | Same |
 | Spray-or-wait, disease risk, crop fit, rotation, irrigation rules | Working in the browser on sample weather and soil | Run on live forecast and soil data through the API |
 | Plant Doctor diagnosis | Pre-written sample cases | Image classifier on real leaf photos |
 | Photo upload | Photo is shown in the browser only, not sent or analysed | Photo analysed by the classifier |
 | Bangla assistant | A few scripted answers | Assistant with a farming knowledge base |
-| Use my location, SMS alerts, directions, draw boundary, satellite view | Show a "Not built yet" notice | Real location, SMS, maps and satellite data |
-| Ask an officer, account backup | Show a "Not built yet" notice | Backend, database and sign-in |
-| Shops and prices | Sample entries | Real shop and market data |
-
-![Not built yet notice for location](docs/screenshots/18-not-built-gps.png)
+| My location, SMS alerts, directions, draw boundary, real satellite imagery | "Not built yet" notice | Real location, SMS, maps and satellite data |
+| Ask an officer, officer console, Disease Radar, account backup | Sample screens and notices | Backend, database and sign-in |
+| Shops, prices, hazards | Sample entries | Real shop, market and hazard data |
 
 ## Business model
 
-Free for farmers. Revenue comes from agro-input shops that pay to be listed and to receive treatment-demand leads, from cooperatives and NGOs that pay for a field-officer dashboard, and from input and insurance partners later. Prices in our deck are planning assumptions that will be tested in a pilot.
+Free for farmers. Revenue comes from agro-input shops that pay to be listed and to receive treatment-demand leads, from cooperatives, NGOs and agriculture offices that pay for the officer console, and from input and insurance partners later. Prices in our deck are planning assumptions to be tested in a pilot.
 
 ## Planned architecture (built from 11 December)
 
@@ -136,18 +145,18 @@ Open `index.html` in a browser, or run `python -m http.server 8000` in this fold
 
 ## Project files
 
-- `index.html`: page structure.
+- `index.html`: page structure, icons and all screens.
 - `styles.css`: design.
-- `data.js`: all sample data (fields, forecasts, diseases, crops, shops, prices, assistant answers).
-- `app.js`: screens, language switch and in-browser rules.
+- `data.js`: sample data (fields, forecasts, diseases, crops, shops, prices, assistant answers).
+- `app.js`: screens, navigation, language switch and in-browser rules.
 - `docs/screenshots/`: the pictures used in this README.
 
 ## AI use and third-party tools (disclosure)
 
-- An AI coding assistant (a large language model) was used to help write the code, sample data and this README.
+- An AI coding assistant (a large language model) was used to help write the code, sample data, design and this README.
 - Fonts: Anek Bangla and Hind Siliguri from Google Fonts, loaded from the Google Fonts service.
 - No outside APIs, AI model APIs or open-source libraries are used in this mockup.
-- Leaf pictures are drawn in code as SVG and are not AI-generated images.
+- Leaf pictures and icons are drawn in code as SVG and are not AI-generated images.
 - Screenshots are taken from this mockup.
 
 ## License

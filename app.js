@@ -58,7 +58,13 @@ const NB = {
   dir:{h:{bn:"দোকানের দিকনির্দেশ",en:"Directions to the shop"},p:{bn:"মানচিত্রে রাস্তা দেখানো পরে যুক্ত হবে। এখনকার দোকানগুলো নমুনা।",en:"Route directions will be added later. The shops listed here are sample entries."}},
 };
 function openNB(k){const n=NB[k]; if(!n) return; $("#nb-h").textContent=L(n.h); $("#nb-p").textContent=L(n.p); $("#nb").showModal();}
+const NBX = {
+  radar:{h:{bn:"রাডারে স্ক্যান যোগ",en:"Share scans with the radar"},p:{bn:"রাজি হলে আপনার স্ক্যান নাম ছাড়া ইউনিয়নের গণনায় যোগ হবে। এখনো তৈরি হয়নি।",en:"If you agree, your scans will join the union count with no name. Not built yet."}},
+  reply:{h:{bn:"উত্তর পাঠানো",en:"Replying to a farmer"},p:{bn:"কৃষককে উত্তর, ফোন বা এসএমএস পাঠানো এখনো তৈরি হয়নি।",en:"Replying, calling or sending an SMS to a farmer is not built yet."}},
+};
+Object.assign(NB, NBX);
 const D = {   // dynamic strings
+  safetyH:{bn:"নিরাপত্তা:",en:"Safety:"},safetyP:{bn:"ওষুধ ব্যবহারে লেবেলের মাত্রা মানুন, গ্লাভস ও মাস্ক পরুন, বাতাসের দিকে স্প্রে করবেন না, পানির উৎস থেকে দূরে থাকুন। অনিশ্চিত হলে কর্মকর্তাকে জিজ্ঞেস করুন।",en:"Follow the label dose, wear gloves and a mask, do not spray into the wind, and keep away from water. If unsure, ask an officer."},
   spNow:{bn:"এখনই স্প্রে করতে পারেন",en:"Spray now"},
   spAt:{bn:"অপেক্ষা করুন, স্প্রে করুন",en:"Wait, then spray at"},
   spNone:{bn:"আগামী ২৪ ঘণ্টায় স্প্রে করবেন না",en:"Do not spray in the next 24 hours"},
@@ -121,25 +127,33 @@ function leafSVG(d, seed = 1) {
 /* ---------- i18n ---------- */
 function applyLang() {
   document.documentElement.lang = lang;
-  $$("[data-t]").forEach((el) => { const k = T[el.dataset.t]; if (k) el.textContent = k[lang]; });
-  $("#lang-bn").classList.toggle("on", lang === "bn");
-  $("#lang-en").classList.toggle("on", lang === "en");
+  $$("[data-bn]").forEach((el) => { const t = el.dataset[lang]; if (t) el.textContent = t; });
+  $$(".lang-bn").forEach((b) => b.classList.toggle("on", lang === "bn"));
+  $$(".lang-en").forEach((b) => b.classList.toggle("on", lang === "en"));
   $("#as-in").placeholder = lang === "bn" ? "যেমন: আলুর পাতায় কালো দাগ" : "e.g. Black spots on potato leaves";
   const sel = $("#field"); const cur = sel.value || fieldId;
   sel.innerHTML = Object.entries(SAMPLE_FIELDS).map(([k, v]) => `<option value="${k}">${L(v.name)}</option>`).join("");
   sel.value = cur;
   renderAll();
+  document.title = lang === "bn" ? "চাষলি · বাংলা গাছের ডাক্তার ও খামার-সহকারী" : "Chashly · Bangla plant doctor and farm advisor";
 }
 
 /* ---------- routing ---------- */
 function route() {
-  const id = (location.hash || "#home").slice(1);
+  const id = (location.hash || "#landing").slice(1);
+  const isLanding = id === "landing" || ["how", "all", "officer"].includes(id);
+  document.body.classList.toggle("is-landing", isLanding);
+  if (isLanding) {
+    if (id !== "landing") { const t = document.getElementById(id); if (t) setTimeout(() => t.scrollIntoView(), 0); } else window.scrollTo(0, 0);
+    return;
+  }
   const view = $("#v-" + id) ? id : "home";
   $$(".view").forEach((v) => v.classList.toggle("on", v.id === "v-" + view));
-  $$("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.view === view));
-  $("#side").classList.remove("open"); $("#menu").setAttribute("aria-expanded", "false");
-  window.scrollTo(0, 0);
+  $$("#nav a, .tabbar a").forEach((a) => a.classList.toggle("on", a.dataset.view === view));
+  closeDrawer(); window.scrollTo(0, 0);
 }
+function closeDrawer() { $("#side").classList.remove("open"); $("#scrim").classList.remove("on"); $("#menu").setAttribute("aria-expanded", "false"); }
+function openDrawer() { $("#side").classList.add("open"); $("#scrim").classList.add("on"); $("#menu").setAttribute("aria-expanded", "true"); }
 
 /* ---------- spray logic ---------- */
 function sprayOk(slots, i) {
@@ -266,9 +280,11 @@ function showResult(d) {
       <section><h3>${L(D.why)}</h3><p>${L(d.cause)}</p><h3>${L(D.signs)}</h3>${li(d.signs[lang])}</section>
       <section><h3>${L(D.organic)}</h3>${li(d.organic[lang])}<h3>${L(D.chem)}</h3>${li(d.chemical[lang])}</section>
     </div>
+    <div class="safety"><b>${L(D.safetyH)}</b> ${L(D.safetyP)}</div>
     <div class="card verdict ${v.cls}" style="padding:12px 16px"><div class="k">${L(D.sprayAdv)}</div><div class="v" style="font-size:1.25rem">${v.title}</div><div class="small">${v.why}</div></div>
     ${d.expertRecommended ? `<p class="small warn">${L(D.expertAdv)}</p>` : ""}
     <div class="row"><button class="btn" id="r-save" type="button">${L(D.save)}</button><button class="btn alt" id="r-expert" type="button">${L(D.expert)}</button><a class="btn ghost" id="r-shops" href="#market">${L(D.shops)}</a></div>`;
+  if (innerWidth <= 860) setTimeout(() => $("#result").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   $("#r-save").onclick = () => saveScan(d);
   $("#r-expert").onclick = () => $("#expert").showModal();
   $("#r-shops").onclick = () => { mkNeed = d.supplies[0]; renderMarket(); };
@@ -319,28 +335,29 @@ function renderHome() {
   $("#home-spray").innerHTML = `<div class="k">${L(D.sprayK)}</div><div class="v">${v.title}</div><a href="#spray">${L(T.nav_spray)} →</a>`;
   $("#home-risk").innerHTML = `<div class="k">${L(D.riskK)}</div><div class="v">${L(c.name)}: ${L(r.disease)}</div><span class="pill ${lv}">${L(D[lv])}</span> <a href="#risk">→</a>`;
   $("#home-irr").innerHTML = `<div class="k">${L(D.irrK)}</div><div class="v">${ir.need ? L(D.irrYes) : L(D.irrNo)}</div><a href="#irrigation">${L(T.nav_irr)} →</a>`;
-  $("#week").innerHTML = SAMPLE_WEEK[fieldId].map(([a, b, ic], i) => `<div class="day"><b>${lang === "bn" ? D.days[i] : D.daysEn[i]}</b><div class="ic">${ic}</div><span>${a}° / ${b}°</span></div>`).join("");
+  $("#week").innerHTML = SAMPLE_WEEK[fieldId].map(([a, b, ic], i) => `<div class="day"><b>${lang === "bn" ? D.days[i] : D.daysEn[i]}</b><div class="ic2">${ic}</div><span>${a}° / ${b}°</span></div>`).join("");
 }
 
 function renderAll() {
   renderHome(); renderSpray(); renderRisk(); renderSuit(); renderRotation(); renderIrr(); renderZone($("#zones .sel")?.dataset.z || "B");
-  renderMarket(); renderChat(); renderHistory(); renderDoctorInputs();
+  renderMarket(); renderChat(); renderHistory(); renderDoctorInputs(); renderNav(); renderLanding(); renderHomeAlerts(); renderSoil(); renderWeather(); renderHazards(); renderSat(); renderRadar(); renderConsole(); renderOfficer(); if (!lastCase) renderEmpty();
   if (lastCase) showResult(lastCase);
 }
 
 /* ---------- events ---------- */
 function init() {
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-nb]"); if (b) openNB(b.dataset.nb); });
-  $("#lang-bn").onclick = () => { lang = "bn"; localStorage.setItem("chashly-lang", lang); applyLang(); };
-  $("#lang-en").onclick = () => { lang = "en"; localStorage.setItem("chashly-lang", lang); applyLang(); };
+  $$(".lang-bn").forEach((b) => b.onclick = () => { lang = "bn"; localStorage.setItem("chashly-lang", lang); applyLang(); });
+  $$(".lang-en").forEach((b) => b.onclick = () => { lang = "en"; localStorage.setItem("chashly-lang", lang); applyLang(); });
+  $("#more").onclick = openDrawer; $("#scrim").onclick = closeDrawer;
   $("#field").onchange = (e) => {
     fieldId = e.target.value; const f = F(); docCrop = f.crop;
     $("#ro-crops").dataset.sel = f.crop; $("#rk-t").value = f.temp; $("#rk-h").value = f.humidity;
     $("#su-ph").value = Math.round(f.soil.ph * 10); lastCase = null;
-    $("#result").innerHTML = `<div class="empty"><p>${L(T.doc_empty)}</p></div>`;
+    renderEmpty();
     renderAll();
   };
-  $("#menu").onclick = () => { const o = $("#side").classList.toggle("open"); $("#menu").setAttribute("aria-expanded", o); };
+  $("#menu").onclick = openDrawer;
   $("#doc-crops").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; docCrop = b.dataset.c; docSample = null; renderDoctorInputs(); };
   $("#samples").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; docSample = b.dataset.d; docCrop = SAMPLE_DISEASES.find((d) => d.id === docSample).crop; docPhoto = false; $("#preview").hidden = true; $("#drop-text").hidden = false; renderDoctorInputs(); };
   $("#photo").onchange = (e) => {
@@ -362,4 +379,142 @@ function init() {
   $("#ro-crops").dataset.sel = F().crop; $("#rk-t").value = F().temp; $("#rk-h").value = F().humidity;
   applyLang(); route();
 }
+
+/* =====================================================================
+   Final design additions: navigation, landing page and extra pages
+   All data below is sample data for the Round 1 mockup.
+   ===================================================================== */
+const GROUPS = [
+  { q: { bn: "আজ কী করব?", en: "What do I do today?" }, items: [
+    ["home", "home", { bn: "আজকের সারাংশ", en: "Today" }, { bn: "স্প্রে, রোগ, সেচ এক নজরে", en: "Spray, disease, watering at a glance" }],
+    ["spray", "rain", { bn: "স্প্রে না অপেক্ষা", en: "Spray or wait" }, { bn: "২৪ ঘণ্টার বৃষ্টি-বাতাস", en: "24 hours of rain and wind" }],
+    ["risk", "alert", { bn: "রোগের সতর্কতা", en: "Disease alerts" }, { bn: "আবহাওয়া থেকে ঝুঁকি", en: "Risk from weather" }],
+    ["hazards", "river", { bn: "দুর্যোগ ও নদী", en: "Hazards and rivers" }, { bn: "বন্যা, ঝড়, উজানের খবর", en: "Flood, storm, upstream news" }] ] },
+  { q: { bn: "গাছের কী হয়েছে?", en: "What is wrong with my plant?" }, items: [
+    ["doctor", "scan", { bn: "গাছের ডাক্তার", en: "Plant Doctor" }, { bn: "ছবি থেকে রোগ", en: "Disease from a photo" }],
+    ["history", "list", { bn: "আমার স্ক্যান", en: "My scans" }, { bn: "আগের সব ফল", en: "All earlier results" }],
+    ["radar", "radar", { bn: "রোগ রাডার", en: "Disease Radar" }, { bn: "আশপাশে রোগ", en: "Disease nearby" }] ] },
+  { q: { bn: "আমার জমি কেমন?", en: "How is my field?" }, items: [
+    ["map", "map", { bn: "ম্যাপ ও সীমানা", en: "Map and boundary" }, { bn: "জমি আঁকুন, মাপ জানুন", en: "Draw it, get its size" }],
+    ["soil", "soil", { bn: "মাটি", en: "Soil" }, { bn: "গঠন, pH, কতটা নিশ্চিত", en: "Texture, pH, how sure" }],
+    ["satellite", "sat", { bn: "উপগ্রহের চোখে", en: "Satellite view" }, { bn: "সবুজভাব, আর্দ্রতা", en: "Greenness, moisture" }],
+    ["weather", "sun", { bn: "আবহাওয়া", en: "Weather" }, { bn: "৪৮ ঘণ্টা থেকে মৌসুম", en: "48 hours to a season" }] ] },
+  { q: { bn: "কী লাগাব, কবে পানি?", en: "What to plant, when to water?" }, items: [
+    ["suit", "sprout", { bn: "কোন ফসল মানাবে", en: "What to grow" }, { bn: "মাটি ও আবহাওয়া মিলিয়ে", en: "From soil and weather" }],
+    ["rotation", "rotate", { bn: "পরের মৌসুম", en: "Next seasons" }, { bn: "ফসল ঘোরানোর পরিকল্পনা", en: "Crop rotation plan" }],
+    ["irrigation", "drop", { bn: "সেচ", en: "Irrigation" }, { bn: "আজ পানি লাগবে কি না", en: "Do I water today?" }] ] },
+  { q: { bn: "কোথায় পাব, কাকে বলব?", en: "Where to buy, who to ask?" }, items: [
+    ["market", "shop", { bn: "দোকান ও দাম", en: "Shops and prices" }, { bn: "কাছের দোকান, বাজারদর", en: "Nearby shops, prices" }],
+    ["assistant", "chat", { bn: "চাষলিকে জিজ্ঞেস", en: "Ask Chashly" }, { bn: "বাংলায় প্রশ্ন, উৎসসহ উত্তর", en: "Ask in Bangla, answers with sources" }],
+    ["officer", "user", { bn: "কৃষি অফিসার", en: "Agriculture officer" }, { bn: "ছবি পাঠান, উত্তর পান", en: "Send a photo, get a reply" }] ] },
+];
+const ic = (n, c = "ic") => `<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+function renderNav() {
+  let h = GROUPS.map((g) => `<div class="ng">${L(g.q)}</div>` + g.items.map(([id, i, t]) => `<a href="#${id}" data-view="${id}">${ic(i)}<span>${L(t)}</span></a>`).join("")).join("");
+  h += `<div class="ng">${lang === "bn" ? "আরও" : "More"}</div><a href="#console" data-view="console">${ic("inbox")}<span>${lang === "bn" ? "অফিসার কনসোল" : "Officer console"}</span></a><a href="#about" data-view="about">${ic("info")}<span>${lang === "bn" ? "তথ্য, উৎস ও গোপনীয়তা" : "Data, sources and privacy"}</span></a>`;
+  $("#nav").innerHTML = h;
+  const cur = (location.hash || "").slice(1);
+  $$("#nav a, .tabbar a").forEach((a) => a.classList.toggle("on", a.dataset.view === cur));
+}
+
+const QUEUE = [
+  { d: { bn: "লেট ব্লাইট, ৯১%", en: "Late blight, 91%" }, w: { bn: "কৃষক ১, ইউনিয়ন ক", en: "Farmer 1, Union A" }, s: { bn: "জরুরি", en: "Urgent" }, c: "#B8321F", th: "#5E9A4A", crop: "potato", note: { bn: "দুই দিনে দাগ দ্রুত বেড়েছে।", en: "Spots spread fast in two days." } },
+  { d: { bn: "লেট ব্লাইট, ৮৪%", en: "Late blight, 84%" }, w: { bn: "কৃষক ২, ইউনিয়ন খ", en: "Farmer 2, Union B" }, s: { bn: "জরুরি", en: "Urgent" }, c: "#B8321F", th: "#6E8F48", crop: "potato", note: { bn: "কুয়াশার পর পাতা কালো হচ্ছে।", en: "Leaves turning black after fog." } },
+  { d: { bn: "ব্লাস্ট, ৬২%", en: "Blast, 62%" }, w: { bn: "কৃষক ৩, ইউনিয়ন গ", en: "Farmer 3, Union C" }, s: { bn: "মাঝারি", en: "Medium" }, c: "#9A5B00", th: "#8A9A4A", crop: "rice", note: { bn: "শিষের গোড়ায় দাগ।", en: "Marks at the base of the panicle." } },
+  { d: { bn: "ছবি অস্পষ্ট", en: "Photo unclear" }, w: { bn: "কৃষক ৪, ইউনিয়ন খ", en: "Farmer 4, Union B" }, s: { bn: "আবার ছবি", en: "Ask for new photo" }, c: "#3D5248", th: "#7A7A5A", crop: "tomato", note: { bn: "ছবি ঝাপসা, আবার তুলতে বলা হবে।", en: "Photo is blurry, a new one will be requested." } },
+];
+const qRow = (q, tag = "div", i = "") => `<${tag} class="q" ${i} style="--c:${q.c};--th:${q.th}"><span class="th"></span><span class="t"><b>${L(q.d)}</b><em>${L(q.w)}</em></span><span class="st">${L(q.s)}</span></${tag}>`;
+
+function renderLanding() {
+  $("#qgrid").innerHTML = GROUPS.map((g) => `<div class="qcol"><b>${L(g.q)}</b>${g.items.map(([id, i, t, d]) => `<a href="#${id}"><span class="sq">${ic(i, "ic sm")}</span><span><b>${L(t)}</b><span>${L(d)}</span></span></a>`).join("")}</div>`).join("");
+  $("#l-queue").innerHTML = QUEUE.map((q) => qRow(q)).join("");
+}
+
+function renderHomeAlerts() {
+  const items = [
+    ["hazards", "river", { bn: "নদীর পানি বাড়ছে (নমুনা)", en: "River level rising (sample)" }, { bn: "নিচু জমির ফসল সরান", en: "Move produce from low land" }, "#9A5B00"],
+    ["radar", "radar", { bn: "পাশের ইউনিয়নে ৯টি ব্লাইট স্ক্যান (নমুনা)", en: "9 blight scans in the next union (sample)" }, { bn: "আজ সন্ধ্যায় জমি দেখুন", en: "Scout your field this evening" }, "#B8321F"],
+    ["weather", "sun", { bn: "কাল সকালে কুয়াশা (নমুনা)", en: "Fog tomorrow morning (sample)" }, { bn: "সকালে স্প্রে এড়ান", en: "Avoid a morning spray" }, "#16613F"],
+  ];
+  $("#home-alerts").innerHTML = items.map(([id, i, t, d, c]) => `<a class="card hz" style="--c:${c};text-decoration:none;color:inherit" href="#${id}">${ic(i)}<span><b>${L(t)}</b><br><span class="muted">${L(d)}</span></span></a>`).join("");
+}
+
+function renderEmpty() {
+  $("#result").innerHTML = `<div class="empty"><div><svg viewBox="0 0 120 120" width="110" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#E3EAD8"/><path d="M60 24c20 6 30 22 26 40-3 14-16 22-26 22S37 78 34 64c-4-18 6-34 26-40z" fill="#5E9A4A"/><path d="M60 34v46" stroke="#0C4129" stroke-width="3" fill="none"/></svg><p>${L(T.doc_empty)}</p></div></div>`;
+}
+
+function renderSoil() {
+  const s = F().soil;
+  const tex = s.clay > 30 ? (lang === "bn" ? "এঁটেল দোআঁশ" : "Clay loam") : s.silt > 38 ? (lang === "bn" ? "পলি দোআঁশ" : "Silty loam") : (lang === "bn" ? "দোআঁশ" : "Loam");
+  $("#soil-main").innerHTML = `<div class="k muted">${lang === "bn" ? "মাটির ধরন" : "Soil type"}</div><div class="v" style="font-family:'Anek Bangla';font-size:2rem;font-weight:800">${tex}</div><p>pH <b>${s.ph}</b> · ${lang === "bn" ? "জৈব কার্বন" : "organic carbon"} <b>${s.oc}%</b></p><span class="pill mid">${lang === "bn" ? "আনুমানিক, ভরসা মাঝারি" : "Estimate, medium confidence"}</span>`;
+  const row = (n, v) => `<div class="bar-row"><span>${n}</span><div class="meter"><i style="width:${v}%"></i></div><b>${v}%</b></div>`;
+  $("#soil-bars").innerHTML = `<h3>${lang === "bn" ? "গঠন" : "Texture"}</h3>${row(lang === "bn" ? "বালি" : "Sand", s.sand)}${row(lang === "bn" ? "পলি" : "Silt", s.silt)}${row(lang === "bn" ? "কাদা" : "Clay", s.clay)}`;
+  $("#soil-note").innerHTML = `<h3>${lang === "bn" ? "এর মানে" : "What it means"}</h3><p>${s.clay > 30 ? (lang === "bn" ? "পানি ধরে রাখে ভালো, কিন্তু জল জমলে ক্ষতি হতে পারে।" : "Holds water well, but can waterlog.") : (lang === "bn" ? "নিষ্কাশন ভালো, তবে সেচ বেশি লাগতে পারে।" : "Drains well, but may need more watering.")}</p><p class="small muted">${lang === "bn" ? "নমুনা তথ্য। সত্যিকারের বৈশ্বিক মাটির তথ্য পরে যুক্ত হবে।" : "Sample data. Real global soil data is added later."}</p>`;
+}
+
+let wxTab = "48h";
+function renderWeather() {
+  const tabs = [["48h", { bn: "৪৮ ঘণ্টা", en: "48 hours" }], ["7d", { bn: "৭ দিন", en: "7 days" }], ["season", { bn: "মৌসুমের ধারা", en: "Seasonal pattern" }]];
+  $("#wx-tabs").innerHTML = tabs.map(([k, t]) => `<button type="button" class="${wxTab === k ? "on" : ""}" data-k="${k}">${L(t)}</button>`).join("");
+  const f = SAMPLE_FORECAST[fieldId];
+  let body = "";
+  if (wxTab === "48h") {
+    body = `<h3>${lang === "bn" ? "বৃষ্টির সম্ভাবনা (%)" : "Chance of rain (%)"}</h3><div class="bars">${f.map((x) => `<div><i style="height:${Math.max(x.rain, 3)}%"></i>${x.h}<small>${x.rain}%</small></div>`).join("")}</div><p class="small muted">${lang === "bn" ? "নমুনা: ৩ ঘণ্টা পরপর, শুরু সকাল ৯টা।" : "Sample: every 3 hours from 09:00."}</p>`;
+  } else if (wxTab === "7d") {
+    body = `<div class="week">${SAMPLE_WEEK[fieldId].map(([a, b, i], k) => `<div class="day"><b>${lang === "bn" ? D.days[k] : D.daysEn[k]}</b><div class="ic2">${i}</div><span>${a}° / ${b}°</span></div>`).join("")}</div>`;
+  } else {
+    const m = [8, 12, 40, 110, 260, 420, 520, 480, 330, 150, 30, 6]; const mon = lang === "bn" ? ["জা","ফে","মা","এ","মে","জু","জু","আ","সে","অ","ন","ডি"] : ["J","F","M","A","M","J","J","A","S","O","N","D"];
+    body = `<h3>${lang === "bn" ? "মাসে গড় বৃষ্টি (মিমি), নমুনা" : "Average rain by month (mm), sample"}</h3><div class="bars">${m.map((v, i) => `<div><i style="height:${(v / 520) * 100}%"></i>${mon[i]}<small>${v}</small></div>`).join("")}</div>`;
+  }
+  $("#wx-body").innerHTML = body;
+}
+
+function renderHazards() {
+  const items = [
+    ["river", { bn: "নদীর পানি বিপদসীমার কাছে", en: "River level near danger mark" }, { bn: "তিস্তা অববাহিকা · নমুনা", en: "Teesta basin · sample" }, "#9A5B00"],
+    ["rain", { bn: "পরের ৩ দিন ভারী বৃষ্টি", en: "Heavy rain for the next 3 days" }, { bn: "উত্তরাঞ্চল · নমুনা", en: "Northern region · sample" }, "#B8321F"],
+    ["sun", { bn: "তাপপ্রবাহের পূর্বাভাস নেই", en: "No heat wave expected" }, { bn: "সারা দেশ · নমুনা", en: "Nationwide · sample" }, "#16613F"],
+  ];
+  $("#hz-list").innerHTML = items.map(([i, t, d, c]) => `<div class="hz" style="--c:${c}">${ic(i)}<div><b>${L(t)}</b><br><span class="muted">${L(d)}</span></div></div>`).join("");
+}
+
+function renderSat() {
+  const z = [["A", 74, 62], ["B", 41, 31], ["C", 58, 48]];
+  $("#sat-cards").innerHTML = z.map(([n, g, m]) => `<article class="card"><h3>${L(D["z" + n])}</h3><div class="bar-row"><span>${lang === "bn" ? "সবুজভাব" : "Greenness"}</span><div class="meter"><i style="width:${g}%"></i></div><b>${g}%</b></div><div class="bar-row"><span>${lang === "bn" ? "আর্দ্রতা" : "Moisture"}</span><div class="meter"><i style="width:${m}%"></i></div><b>${m}%</b></div><span class="pill ${g > 65 ? "low" : g > 50 ? "mid" : "high"}">${g > 65 ? L(D.good) : g > 50 ? L(D.watch) : L(D.dry)}</span><p class="small muted" style="margin-top:8px">${lang === "bn" ? "উপগ্রহে মাপা, নমুনা" : "Satellite-measured, sample"}</p></article>`).join("");
+}
+
+const UNIONS = [
+  { id: "u1", d: "M0 0h190l30 170L0 190z", n: 1, name: { bn: "ইউনিয়ন ক", en: "Union A" } },
+  { id: "u2", d: "M190 0h170l-20 160-120 10z", n: 4, name: { bn: "ইউনিয়ন খ", en: "Union B" } },
+  { id: "u3", d: "M360 0h160v220l-180-60z", n: 1, name: { bn: "ইউনিয়ন গ", en: "Union C" } },
+  { id: "u4", d: "M0 190l220-20 10 230H0z", n: 9, name: { bn: "ইউনিয়ন ঘ", en: "Union D" } },
+  { id: "u5", d: "M220 170l120-10 180 60v180H230z", n: 4, name: { bn: "ইউনিয়ন ঙ", en: "Union E" } },
+];
+let radarSel = "u4";
+function renderRadar() {
+  const col = (n) => (n >= 8 ? "#C45242" : n >= 3 ? "#E8A495" : "#F6D9D2");
+  $("#radar-map").innerHTML = UNIONS.map((u) => `<path data-u="${u.id}" class="${u.id === radarSel ? "sel" : ""}" d="${u.d}" fill="${col(u.n)}"/>`).join("") + `<circle cx="170" cy="300" r="14" fill="#0E7FA0" stroke="#fff" stroke-width="4"/><circle cx="170" cy="300" r="40" fill="none" stroke="#10291F" stroke-width="3" stroke-dasharray="8 6"/>`;
+  const u = UNIONS.find((x) => x.id === radarSel);
+  $("#radar-info").innerHTML = `<h3>${L(u.name)}</h3><p><b style="font-size:2rem;font-family:'Anek Bangla'">${u.n}</b> ${lang === "bn" ? "টি লেট ব্লাইট স্ক্যান, গত ৭ দিনে (নমুনা)" : "late blight scans in the last 7 days (sample)"}</p><span class="pill ${u.n >= 8 ? "high" : u.n >= 3 ? "mid" : "low"}">${u.n >= 8 ? L(D.high) : u.n >= 3 ? L(D.mid) : L(D.low)}</span><p class="small muted" style="margin-top:10px">${lang === "bn" ? "শুধু গণনা দেখানো হয়, কারো নাম বা জমি নয়। নীল বিন্দু আপনার জমি।" : "Only counts are shown, never names or fields. The blue dot is your field."}</p>`;
+}
+
+function renderOfficer() {
+  $("#off-thread").innerHTML = `<h3>${lang === "bn" ? "নমুনা কথোপকথন" : "Sample conversation"}</h3><div class="msgs" style="min-height:0"><div class="m me">${lang === "bn" ? "আলুর পাতায় কালো দাগ, ছবি পাঠালাম।" : "Black spots on potato leaves, photo attached."}</div><div class="m">${lang === "bn" ? "লেট ব্লাইট মনে হচ্ছে। আজ সন্ধ্যার আগে স্প্রে করুন, লেবেলের মাত্রা মেনে।" : "This looks like late blight. Spray before this evening, following the label dose."}</div></div><span class="pill mid">${lang === "bn" ? "নমুনা, এখনো তৈরি হয়নি" : "Sample, not built yet"}</span>`;
+}
+
+let conSel = 0;
+function renderConsole() {
+  $("#con-queue").innerHTML = QUEUE.map((q, i) => qRow(q, "button", `type="button" data-i="${i}"`).replace('class="q"', `class="q ${i === conSel ? "sel" : ""}"`)).join("");
+  const q = QUEUE[conSel], c = CROPS.find((x) => x.id === q.crop);
+  $("#con-detail").innerHTML = `<h3>${L(q.d)}</h3><p class="muted">${L(q.w)} · ${L(c.name)}</p><p>${L(q.note)}</p><div class="row"><button type="button" class="btn amber" data-nb="reply">${lang === "bn" ? "উত্তর দিন" : "Reply"}</button><button type="button" class="btn ghost" data-nb="reply">${lang === "bn" ? "ফোন করুন" : "Call"}</button><button type="button" class="btn ghost" data-nb="reply">${lang === "bn" ? "ইউনিয়নে এসএমএস" : "SMS the union"}</button></div><p class="small muted" style="margin-top:12px">${lang === "bn" ? "নমুনা তালিকা। আসল কনসোল বিল্ড রাউন্ডে তৈরি হবে।" : "Sample queue. The real console is built in the build round."}</p>`;
+}
+
+/* extra events */
+document.addEventListener("click", (e) => {
+  const w = e.target.closest("#wx-tabs button"); if (w) { wxTab = w.dataset.k; renderWeather(); }
+  const u = e.target.closest("#radar-map path"); if (u) { radarSel = u.dataset.u; renderRadar(); }
+  const q = e.target.closest("#con-queue button"); if (q) { conSel = +q.dataset.i; renderConsole(); }
+});
+
 init();
