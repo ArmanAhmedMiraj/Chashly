@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chashly (চাষলি) · Bangla farm advisor and plant doctor</title>
+<meta name="description" content="Chashly is a Bangla farm advisor and plant doctor. This is the Round 1 static frontend mockup with sample data.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+
+<aside class="side" id="side">
+  <a class="brand" href="#home" aria-label="Chashly home">
+    <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M20 4c9 3 15 10 14 19-1 8-8 13-14 13S7 31 6 23C5 14 11 7 20 4z" fill="#e8b931"/><path d="M20 10v24M20 20l7-6M20 26l-7-6" stroke="#1f4d3a" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+    <span><b>চাষলি</b><small>Chashly</small></span>
+  </a>
+  <nav id="nav" aria-label="Main">
+    <a href="#home" data-view="home"><i>🏡</i><span data-t="nav_home">Today</span></a>
+    <a href="#doctor" data-view="doctor" class="hot"><i>🩺</i><span data-t="nav_doctor">Plant Doctor</span></a>
+    <a href="#spray" data-view="spray"><i>🌦</i><span data-t="nav_spray">Spray or wait</span></a>
+    <a href="#risk" data-view="risk"><i>⚠️</i><span data-t="nav_risk">Disease alerts</span></a>
+    <a href="#suit" data-view="suit"><i>🌱</i><span data-t="nav_suit">What to grow</span></a>
+    <a href="#rotation" data-view="rotation"><i>🔁</i><span data-t="nav_rot">Crop rotation</span></a>
+    <a href="#irrigation" data-view="irrigation"><i>💧</i><span data-t="nav_irr">Irrigation plan</span></a>
+    <a href="#map" data-view="map"><i>🗺</i><span data-t="nav_map">Field map</span></a>
+    <a href="#market" data-view="market"><i>🛒</i><span data-t="nav_mkt">Shops and prices</span></a>
+    <a href="#assistant" data-view="assistant"><i>💬</i><span data-t="nav_ask">Ask Chashly</span></a>
+    <a href="#history" data-view="history"><i>📒</i><span data-t="nav_hist">My scans</span></a>
+  </nav>
+  <div class="side-foot">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="lang-bn" type="button">বাংলা</button>
+      <button id="lang-en" type="button">English</button>
+    </div>
+    <p class="mock-note" data-t="mock_note">Round 1 mockup. Every number and result on this site is sample data.</p>
+  </div>
+</aside>
+
+<header class="top">
+  <button id="menu" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  <label class="field-pick">
+    <span data-t="field_label">My field</span>
+    <select id="field"></select>
+  </label>
+  <span class="chip sample" data-t="sample_chip">Sample data</span>
+</header>
+
+<main id="main">
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1 data-t="home_h">Your field today</h1>
+      <p id="home-sub"></p>
+    </div>
+    <a class="btn big" href="#doctor" data-t="home_cta">Check a sick plant</a>
+  </div>
+  <div class="grid3">
+    <article class="card verdict" id="home-spray"></article>
+    <article class="card" id="home-risk"></article>
+    <article class="card" id="home-irr"></article>
+  </div>
+  <h2 data-t="week_h">Next 7 days</h2>
+  <div class="week" id="week"></div>
+  <h2 data-t="what_h">What Chashly does</h2>
+  <div class="grid3 tiles">
+    <a class="tile" href="#doctor"><b data-t="t1h">Photo diagnosis</b><span data-t="t1p">Take a photo of a leaf and get the disease name and treatment in Bangla.</span></a>
+    <a class="tile" href="#spray"><b data-t="t2h">Spray or wait</b><span data-t="t2p">Uses the rain and wind forecast so you do not waste money on a spray that washes off.</span></a>
+    <a class="tile" href="#risk"><b data-t="t3h">Early alerts</b><span data-t="t3p">Warns you when weather makes blast or blight likely, before you see leaves turn.</span></a>
+    <a class="tile" href="#suit"><b data-t="t4h">Crop and soil fit</b><span data-t="t4p">Matches your soil and weather to crops that will do well.</span></a>
+    <a class="tile" href="#irrigation"><b data-t="t5h">Irrigation plan</b><span data-t="t5p">Tells you if you need to water today and how much.</span></a>
+    <a class="tile" href="#market"><b data-t="t6h">Shops and prices</b><span data-t="t6p">Finds nearby shops that sell the treatment you need and shows today's prices.</span></a>
+  </div>
+</section>
+
+<!-- PLANT DOCTOR -->
+<section class="view" id="v-doctor">
+  <h1 data-t="doc_h">Plant Doctor</h1>
+  <p class="lead" data-t="doc_p">Pick a crop, add a clear photo of one sick leaf, and press Check.</p>
+  <div class="doc-grid">
+    <div class="card">
+      <h3>1. <span data-t="doc_s1">Crop</span></h3>
+      <div class="chips" id="doc-crops"></div>
+      <h3>2. <span data-t="doc_s2">Photo</span></h3>
+      <label class="drop" id="drop">
+        <input type="file" accept="image/*" capture="environment" id="photo">
+        <span id="drop-text" data-t="doc_drop">Tap to take or choose a photo</span>
+        <img id="preview" alt="" hidden>
+      </label>
+      <p class="small" data-t="doc_or">No photo handy? Try a sample leaf:</p>
+      <div class="samples" id="samples"></div>
+      <button class="btn big full" id="check" type="button" data-t="doc_check">Check</button>
+      <p class="small warn" data-t="doc_mock">Mockup: the result below is a pre-written sample case. The real diagnosis model is built after December 11.</p>
+    </div>
+    <div class="card result" id="result" aria-live="polite">
+      <div class="empty">
+        <svg viewBox="0 0 120 120" width="96" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#eaf3f1"/><path d="M60 24c20 6 30 22 26 40-3 14-16 22-26 22S37 78 34 64c-4-18 6-34 26-40z" fill="#9cc58a"/><path d="M60 34v46" stroke="#1f4d3a" stroke-width="3" fill="none"/></svg>
+        <p data-t="doc_empty">Your result will appear here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPRAY -->
+<section class="view" id="v-spray">
+  <h1 data-t="sp_h">Spray or wait</h1>
+  <p class="lead" data-t="sp_p">A spray needs about 6 dry hours and light wind. This page checks the next 24 hours.</p>
+  <article class="card verdict big" id="sp-verdict"></article>
+  <div class="card"><h3 data-t="sp_tl">Next 24 hours</h3><div class="timeline" id="sp-timeline"></div>
+    <p class="small"><span class="dot ok"></span> <span data-t="sp_ok">Good to spray</span> <span class="dot no"></span> <span data-t="sp_no">Rain or wind too high</span></p></div>
+</section>
+
+<!-- RISK -->
+<section class="view" id="v-risk">
+  <h1 data-t="rk_h">Disease alerts</h1>
+  <p class="lead" data-t="rk_p">Move the sliders to see how weather changes the risk for each crop.</p>
+  <div class="card ctrl">
+    <label><span data-t="rk_t">Temperature</span> <b id="rk-tv"></b><input type="range" id="rk-t" min="8" max="38" value="24"></label>
+    <label><span data-t="rk_hm">Humidity</span> <b id="rk-hv"></b><input type="range" id="rk-h" min="30" max="100" value="88"></label>
+  </div>
+  <div class="grid3" id="rk-cards"></div>
+</section>
+
+<!-- SUITABILITY -->
+<section class="view" id="v-suit">
+  <h1 data-t="su_h">What to grow</h1>
+  <p class="lead" data-t="su_p">Adjust your soil and weather. Crops are ranked by how well they fit.</p>
+  <div class="card ctrl">
+    <label><span>Soil pH</span> <b id="su-phv"></b><input type="range" id="su-ph" min="40" max="90" value="62"></label>
+    <label><span data-t="su_temp">Average temperature</span> <b id="su-tv"></b><input type="range" id="su-t" min="8" max="38" value="24"></label>
+    <label><span data-t="su_rain">Yearly rain</span> <b id="su-rv"></b><input type="range" id="su-r" min="200" max="3200" step="50" value="1800"></label>
+  </div>
+  <div class="card" id="su-list"></div>
+</section>
+
+<!-- ROTATION -->
+<section class="view" id="v-rotation">
+  <h1 data-t="ro_h">Crop rotation</h1>
+  <p class="lead" data-t="ro_p">Pick the crop you grow now. Chashly suggests the next three seasons.</p>
+  <div class="chips" id="ro-crops"></div>
+  <div class="grid3" id="ro-plan"></div>
+</section>
+
+<!-- IRRIGATION -->
+<section class="view" id="v-irrigation">
+  <h1 data-t="ir_h">Irrigation plan</h1>
+  <p class="lead" data-t="ir_p">Water today only if the soil has lost enough moisture.</p>
+  <div class="card ctrl">
+    <label><span data-t="ir_stage">Crop stage</span>
+      <select id="ir-stage">
+        <option value="0.5" data-t="ir_s1">Young plant</option>
+        <option value="1.05" selected data-t="ir_s2">Growing fast</option>
+        <option value="0.8" data-t="ir_s3">Ripening</option>
+      </select></label>
+    <label><span data-t="ir_days">Days since last watering</span> <b id="ir-dv"></b><input type="range" id="ir-d" min="0" max="10" value="4"></label>
+  </div>
+  <article class="card verdict big" id="ir-verdict"></article>
+  <div class="card"><h3 data-t="ir_chart">Soil water lost since last watering (mm)</h3><div class="bars" id="ir-bars"></div></div>
+</section>
+
+<!-- MAP -->
+<section class="view" id="v-map">
+  <h1 data-t="mp_h">Field map</h1>
+  <p class="lead" data-t="mp_p">Tap a zone of the field to see its moisture and plant health. The picture is illustrative.</p>
+  <div class="map-grid">
+    <div class="card map-card">
+      <svg id="fieldmap" viewBox="0 0 400 300" role="img" aria-label="Field zones">
+        <rect width="400" height="300" fill="#dfe9d2"/>
+        <path d="M0 250 C80 230 120 270 200 255 S340 235 400 255 V300 H0Z" fill="#a9cfd8"/>
+        <g id="zones">
+          <path data-z="A" d="M60 60 L210 40 L230 140 L80 160Z" fill="#6aa84f"/>
+          <path data-z="B" d="M210 40 L340 70 L330 170 L230 140Z" fill="#c9b83f"/>
+          <path data-z="C" d="M80 160 L230 140 L330 170 L300 225 L100 215Z" fill="#8bb85f"/>
+        </g>
+        <path d="M60 60 L210 40 L340 70 L330 170 L300 225 L100 215 L80 160Z" fill="none" stroke="#1f4d3a" stroke-width="3" stroke-dasharray="7 5"/>
+        <text x="130" y="105" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+        <text x="270" y="105" font-size="18" font-weight="700" fill="#3b3410" text-anchor="middle">B</text>
+        <text x="200" y="190" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+      </svg>
+    </div>
+    <div class="card" id="zone-info"></div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="view" id="v-market">
+  <h1 data-t="mk_h">Shops and prices</h1>
+  <p class="lead" data-t="mk_p">Shops near your field that sell what you need.</p>
+  <div class="chips" id="mk-filter"></div>
+  <div class="mk-grid">
+    <div class="card"><div id="mk-shops"></div></div>
+    <div class="card"><h3 data-t="mk_pr">Today's prices (BDT per kg)</h3><div id="mk-prices"></div></div>
+  </div>
+</section>
+
+<!-- ASSISTANT -->
+<section class="view" id="v-assistant">
+  <h1 data-t="as_h">Ask Chashly</h1>
+  <p class="lead" data-t="as_p">Ask a farming question in Bangla or English. Sample replies only in this mockup.</p>
+  <div class="card chat">
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="as-chips"></div>
+    <form id="as-form"><input id="as-in" autocomplete="off" aria-label="Question"><button class="btn" type="submit" data-t="as_send">Send</button></form>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="view" id="v-history">
+  <h1 data-t="hi_h">My scans</h1>
+  <p class="lead" data-t="hi_p">Your saved results stay on this phone only.</p>
+  <div id="hi-list"></div>
+</section>
+
+</main>
+
+<!-- expert handoff -->
+<dialog id="expert">
+  <form method="dialog" id="expert-form">
+    <h3 data-t="ex_h">Ask an agriculture officer</h3>
+    <p class="small" data-t="ex_p">Your scan and photo would be shared with the officer.</p>
+    <label><span data-t="ex_n">Your name</span><input required id="ex-name"></label>
+    <label><span data-t="ex_ph">Phone number</span><input required inputmode="tel" id="ex-phone"></label>
+    <label><span data-t="ex_note">What worries you?</span><textarea id="ex-note" rows="3"></textarea></label>
+    <p class="small warn" data-t="ex_mock">Mockup: nothing is sent anywhere.</p>
+    <div class="row"><button class="btn ghost" value="cancel" formnovalidate data-t="ex_cancel">Cancel</button><button class="btn" id="ex-send" value="ok" data-t="ex_send">Send request</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
