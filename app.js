@@ -427,8 +427,8 @@ const QUEUE = [
 const qRow = (q, tag = "div", i = "") => `<${tag} class="q" ${i} style="--c:${q.c};--th:${q.th}"><span class="th"></span><span class="t"><b>${L(q.d)}</b><em>${L(q.w)}</em></span><span class="st">${L(q.s)}</span></${tag}>`;
 
 function renderLanding() {
-  $("#qgrid").innerHTML = GROUPS.map((g) => `<div class="qcol"><b>${L(g.q)}</b>${g.items.map(([id, i, t, d]) => `<a href="#${id}"><span class="sq">${ic(i, "ic sm")}</span><span><b>${L(t)}</b><span>${L(d)}</span></span></a>`).join("")}</div>`).join("");
-  $("#l-queue").innerHTML = QUEUE.map((q) => qRow(q)).join("");
+  if ($("#qgrid")) $("#qgrid").innerHTML = GROUPS.map((g) => `<div class="qcol"><b>${L(g.q)}</b>${g.items.map(([id, i, t, d]) => `<a href="#${id}"><span class="sq">${ic(i, "ic sm")}</span><span><b>${L(t)}</b><span>${L(d)}</span></span></a>`).join("")}</div>`).join("");
+  if ($("#l-queue")) $("#l-queue").innerHTML = QUEUE.map((q) => qRow(q)).join("");
 }
 
 function renderHomeAlerts() {
