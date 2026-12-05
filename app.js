@@ -39,8 +39,25 @@ const T = {
   hi_h:{bn:"আমার স্ক্যান",en:"My scans"},hi_p:{bn:"সংরক্ষিত ফলাফল শুধু এই ফোনেই থাকে।",en:"Your saved results stay on this phone only."},
   ex_h:{bn:"কৃষি কর্মকর্তাকে জিজ্ঞেস করুন",en:"Ask an agriculture officer"},ex_p:{bn:"আপনার স্ক্যান ও ছবি কর্মকর্তার কাছে যাবে।",en:"Your scan and photo would be shared with the officer."},
   ex_n:{bn:"আপনার নাম",en:"Your name"},ex_ph:{bn:"ফোন নম্বর",en:"Phone number"},ex_note:{bn:"কী নিয়ে চিন্তায় আছেন?",en:"What worries you?"},
+  gps_btn:{bn:"আমার অবস্থান ব্যবহার করুন",en:"Use my location"},sms_btn:{bn:"এই সতর্কতা এসএমএসে পান",en:"Get these alerts by SMS"},
+  draw_btn:{bn:"নিজের জমির সীমানা আঁকুন",en:"Draw my own field boundary"},sat_btn:{bn:"স্যাটেলাইট ছবি দেখুন",en:"Show satellite view"},
+  sync_btn:{bn:"স্ক্যান অ্যাকাউন্টে জমা রাখুন",en:"Back up my scans to my account"},
+  nb_pill:{bn:"এখনো তৈরি হয়নি",en:"Not built yet"},nb_ok:{bn:"বুঝেছি",en:"OK, understood"},
+  nb_when:{bn:"এই অংশে ব্যাকএন্ড লাগে। নিয়ম অনুযায়ী ১১ ডিসেম্বর দুপুর ১২টার পর তা তৈরি হবে এবং বিল্ড রাউন্ডে চালু করা হবে।",en:"This part needs the backend, which the rules let us write from 11 December 12:00 PM. It will be deployed in the build round."},
   ex_mock:{bn:"নমুনা: কোথাও কিছু পাঠানো হয় না।",en:"Mockup: nothing is sent anywhere."},ex_cancel:{bn:"বাতিল",en:"Cancel"},ex_send:{bn:"অনুরোধ পাঠান",en:"Send request"},
 };
+const NB = {
+  gps:{h:{bn:"অবস্থান শনাক্তকরণ",en:"Automatic location"},p:{bn:"আপনার জমির আবহাওয়া ও মাটির তথ্য আনতে ফোনের অবস্থান ব্যবহার করা হবে। এখন নমুনা জমি বেছে নিন।",en:"Chashly will use your phone location to fetch live weather and soil for your field. For now, pick one of the sample fields."}},
+  sms:{h:{bn:"এসএমএস সতর্কতা",en:"SMS disease alerts"},p:{bn:"ঝুঁকি বাড়লে মোবাইলে বাংলা এসএমএস যাবে, ইন্টারনেট না থাকলেও।",en:"A Bangla SMS will be sent when risk rises, even without internet."}},
+  draw:{h:{bn:"জমির সীমানা আঁকা",en:"Draw your field boundary"},p:{bn:"মানচিত্রে আঙুল দিয়ে জমির সীমানা এঁকে সত্যিকারের স্যাটেলাইট তথ্য থেকে অংশভিত্তিক স্বাস্থ্য দেখানো হবে।",en:"You will trace your field on a map and see zone health from real satellite data."}},
+  sat:{h:{bn:"স্যাটেলাইট ছবি",en:"Satellite view"},p:{bn:"এখানকার ছবিটি উদাহরণ। সত্যিকারের স্যাটেলাইট ছবি পরে যুক্ত হবে।",en:"The picture here is an illustration. Real satellite imagery will be added later."}},
+  sync:{h:{bn:"অ্যাকাউন্টে জমা রাখা",en:"Account backup"},p:{bn:"সাইন-ইন করে আপনার স্ক্যান অন্য ফোনেও দেখতে পারবেন। এখন স্ক্যান শুধু এই ফোনে থাকে।",en:"Sign in to see your scans on another phone. For now, scans stay on this phone only."}},
+  expert:{h:{bn:"কর্মকর্তার কাছে পাঠানো",en:"Sending to an officer"},p:{bn:"আপনার অনুরোধ এখনো কোথাও পাঠানো হয়নি। এই সুবিধা বিল্ড রাউন্ডে চালু হবে।",en:"Your request was not sent anywhere. Officer handoff goes live in the build round."}},
+  photo:{h:{bn:"ছবি বিশ্লেষণ",en:"Photo analysis"},p:{bn:"আপনার ছবিটি বিশ্লেষণ করা হয়নি। রোগ-চেনার এআই মডেল এখনো তৈরি হয়নি, তাই নিচে একটি নমুনা ফলাফল দেখানো হয়েছে।",en:"Your photo was not analysed. The disease-detection AI model is not built yet, so a sample result is shown."}},
+  chat:{h:{bn:"বাংলা এআই সহকারী",en:"Bangla AI assistant"},p:{bn:"মুক্ত প্রশ্নের উত্তর দেওয়া এখনো তৈরি হয়নি। এখন শুধু নিচের নমুনা প্রশ্নগুলোর উত্তর পাবেন।",en:"Open-ended answers are not built yet. For now, only the sample questions below get a reply."}},
+  dir:{h:{bn:"দোকানের দিকনির্দেশ",en:"Directions to the shop"},p:{bn:"মানচিত্রে রাস্তা দেখানো পরে যুক্ত হবে। এখনকার দোকানগুলো নমুনা।",en:"Route directions will be added later. The shops listed here are sample entries."}},
+};
+function openNB(k){const n=NB[k]; if(!n) return; $("#nb-h").textContent=L(n.h); $("#nb-p").textContent=L(n.p); $("#nb").showModal();}
 const D = {   // dynamic strings
   spNow:{bn:"এখনই স্প্রে করতে পারেন",en:"Spray now"},
   spAt:{bn:"অপেক্ষা করুন, স্প্রে করুন",en:"Wait, then spray at"},
@@ -73,7 +90,7 @@ const D = {   // dynamic strings
   famWhy:{bn:"আগের ফসলের পরিবার বদলে রোগ কমে।",en:"Changing family cuts disease carry-over."},
   fitWhy:{bn:"আপনার মাটি ও আবহাওয়ায় ভালো মানায়।",en:"Fits your soil and weather well."},
   hello:{bn:"নমস্কার! আমি চাষলি। আপনার ফসল, রোগ, স্প্রে বা সেচ নিয়ে প্রশ্ন করুন।",en:"Hello, I'm Chashly. Ask me about your crop, disease, spraying or watering."},
-  fallback:{bn:"এই নমুনায় আমি শুধু কয়েকটি প্রশ্নের উত্তর দিতে পারি। ‘গাছের ডাক্তার’ বা ‘স্প্রে’ পাতা দেখুন।",en:"In this mockup I only know a few answers. Try the Plant Doctor or Spray pages."},
+  fallback:{bn:"এই প্রশ্নের উত্তর এখনো তৈরি হয়নি। এই নমুনায় শুধু কয়েকটি প্রশ্নের উত্তর আছে। নিচের প্রশ্নগুলো চেষ্টা করুন।",en:"Not built yet: this mockup only has a few sample answers. Try the questions below."},
   chipQ:[{bn:"আলুর পাতায় কালো দাগ",en:"Black spots on potato leaves"},{bn:"আজ স্প্রে করব?",en:"Should I spray today?"},{bn:"সেচ কখন দেব?",en:"When should I water?"}],
   sent:{bn:"অনুরোধ নেওয়া হয়েছে (নমুনা, কিছু পাঠানো হয়নি)",en:"Request noted (mockup, nothing was sent)"},
   forecastFor:{bn:"৯টা থেকে পরের ২৪ ঘণ্টা",en:"Next 24 hours from 09:00"},
@@ -228,7 +245,7 @@ function renderMarket() {
   const needs = ["all", "fungicide", "sprayer", "fertiliser", "seed", "pump"];
   $("#mk-filter").innerHTML = needs.map((n) => `<button type="button" class="${n === mkNeed ? "on" : ""}" data-n="${n}">${n === "all" ? L(D.all) : L(D.need[n])}</button>`).join("");
   const shops = SAMPLE_SHOPS.filter((s) => mkNeed === "all" || s.sells.includes(mkNeed)).sort((a, b) => a.km - b.km);
-  $("#mk-shops").innerHTML = shops.map((s) => `<div class="shop"><div><b>${L(s.name)}</b>${s.sells.map((x) => `<span class="tag">${L(D.need[x])}</span>`).join("")}<div class="small">${s.hours} · ${s.open ? L(D.open) : L(D.closed)}</div></div><div><b>${s.km} ${L(D.km)}</b></div></div>`).join("");
+  $("#mk-shops").innerHTML = shops.map((s) => `<div class="shop"><div><b>${L(s.name)}</b>${s.sells.map((x) => `<span class="tag">${L(D.need[x])}</span>`).join("")}<div class="small">${s.hours} · ${s.open ? L(D.open) : L(D.closed)}</div><button type="button" class="btn ghost sm" data-nb="dir">${lang === "bn" ? "দিকনির্দেশ" : "Directions"}</button></div><div><b>${s.km} ${L(D.km)}</b></div></div>`).join("");
   $("#mk-prices").innerHTML = SAMPLE_PRICES.map((p) => `<div class="price"><span>${L(p.crop)}</span><b class="${p.trend > 0 ? "up" : p.trend < 0 ? "dn" : ""}">${p.price} ${p.trend > 0 ? "▲" : p.trend < 0 ? "▼" : "–"}</b></div>`).join("");
 }
 
@@ -241,7 +258,7 @@ function showResult(d) {
   lastCase = d;
   const v = sprayVerdict();
   const li = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join("")}</ul>`;
-  $("#result").innerHTML = `
+  $("#result").innerHTML = `${docPhoto ? `<div class="banner">${L(NB.photo.p)}</div>` : ""}
     <div class="res-head">${leafSVG(d, 5)}<div><span class="pill mid">${L(D.sample)}</span><h2>${L(d.name)}</h2>
       <div class="small">${L(D.confidence)} ${d.confidence}%</div><div class="conf"><i style="width:${d.confidence}%"></i></div>
       <div>${L(D.severity)}: <b>${L(d.severity)}</b></div></div></div>
@@ -292,7 +309,7 @@ function renderChat() {
   $("#msgs").innerHTML = ""; addMsg(L(D.hello), false);
   $("#as-chips").innerHTML = D.chipQ.map((q, i) => `<button type="button" data-q="${i}">${q[lang]}</button>`).join("");
 }
-function ask(q) { if (!q.trim()) return; addMsg(q, true); setTimeout(() => addMsg(answer(q), false), 450); }
+function ask(q) { if (!q.trim()) return; addMsg(q, true); const known = SAMPLE_QA.some((x) => x.keys.some((k) => q.toLowerCase().includes(k.toLowerCase()))); setTimeout(() => { addMsg(answer(q), false); if (!known) openNB("chat"); }, 450); }
 
 /* ---------- home ---------- */
 function renderHome() {
@@ -313,6 +330,7 @@ function renderAll() {
 
 /* ---------- events ---------- */
 function init() {
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-nb]"); if (b) openNB(b.dataset.nb); });
   $("#lang-bn").onclick = () => { lang = "bn"; localStorage.setItem("chashly-lang", lang); applyLang(); };
   $("#lang-en").onclick = () => { lang = "en"; localStorage.setItem("chashly-lang", lang); applyLang(); };
   $("#field").onchange = (e) => {
@@ -339,7 +357,7 @@ function init() {
   $("#mk-filter").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; mkNeed = b.dataset.n; renderMarket(); };
   $("#as-form").onsubmit = (e) => { e.preventDefault(); const i = $("#as-in"); ask(i.value); i.value = ""; };
   $("#as-chips").onclick = (e) => { const b = e.target.closest("button"); if (b) ask(D.chipQ[+b.dataset.q][lang]); };
-  $("#expert").addEventListener("close", () => { if ($("#expert").returnValue === "ok") { toast(L(D.sent)); $("#expert-form").reset(); } $("#expert").returnValue = ""; });
+  $("#expert").addEventListener("close", () => { if ($("#expert").returnValue === "ok") { $("#expert-form").reset(); setTimeout(() => openNB("expert"), 50); } $("#expert").returnValue = ""; });
   window.addEventListener("hashchange", () => { route(); if (location.hash === "#history") renderHistory(); });
   $("#ro-crops").dataset.sel = F().crop; $("#rk-t").value = F().temp; $("#rk-h").value = F().humidity;
   applyLang(); route();

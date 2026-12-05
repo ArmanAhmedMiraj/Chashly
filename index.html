@@ -47,6 +47,7 @@
     <span data-t="field_label">My field</span>
     <select id="field"></select>
   </label>
+  <button type="button" class="btn ghost sm" data-nb="gps" data-t="gps_btn">Use my location</button>
   <span class="chip sample" data-t="sample_chip">Sample data</span>
 </header>
 
@@ -125,6 +126,7 @@
     <label><span data-t="rk_hm">Humidity</span> <b id="rk-hv"></b><input type="range" id="rk-h" min="30" max="100" value="88"></label>
   </div>
   <div class="grid3" id="rk-cards"></div>
+  <div class="row"><button type="button" class="btn alt" data-nb="sms" data-t="sms_btn">Get these alerts by SMS</button></div>
 </section>
 
 <!-- SUITABILITY -->
@@ -184,7 +186,7 @@
         <text x="200" y="190" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">C</text>
       </svg>
     </div>
-    <div class="card" id="zone-info"></div>
+    <div><div class="card" id="zone-info"></div><div class="row"><button type="button" class="btn ghost" data-nb="draw" data-t="draw_btn">Draw my own field boundary</button><button type="button" class="btn ghost" data-nb="sat" data-t="sat_btn">Show satellite view</button></div></div>
   </div>
 </section>
 
@@ -215,6 +217,7 @@
   <h1 data-t="hi_h">My scans</h1>
   <p class="lead" data-t="hi_p">Your saved results stay on this phone only.</p>
   <div id="hi-list"></div>
+  <div class="row"><button type="button" class="btn ghost" data-nb="sync" data-t="sync_btn">Back up my scans to my account</button></div>
 </section>
 
 </main>
@@ -229,6 +232,15 @@
     <label><span data-t="ex_note">What worries you?</span><textarea id="ex-note" rows="3"></textarea></label>
     <p class="small warn" data-t="ex_mock">Mockup: nothing is sent anywhere.</p>
     <div class="row"><button class="btn ghost" value="cancel" formnovalidate data-t="ex_cancel">Cancel</button><button class="btn" id="ex-send" value="ok" data-t="ex_send">Send request</button></div>
+  </form>
+</dialog>
+<dialog id="nb">
+  <form method="dialog">
+    <span class="pill" data-t="nb_pill">Not built yet</span>
+    <h3 id="nb-h" style="margin-top:10px"></h3>
+    <p id="nb-p"></p>
+    <p class="small" data-t="nb_when">This part needs the backend, which the rules let us write from 11 December 12:00 PM. It will be deployed in the build round.</p>
+    <div class="row"><button class="btn" data-t="nb_ok">OK, understood</button></div>
   </form>
 </dialog>
 <div class="toast" id="toast" role="status"></div>

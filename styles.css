@@ -160,3 +160,10 @@ dialog label{display:grid;gap:3px;margin:10px 0;font-weight:500}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .field-pick span{white-space:nowrap}
 @media (max-width:860px){.chip.sample{font-size:.75rem;padding:2px 8px}}
+
+.btn.sm{padding:6px 14px;font-size:.9rem}
+.row .btn{margin:0}
+.banner{background:#fff6d6;border:1px solid #ecd581;color:#6b5100;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.95rem}
+.shop .btn{margin-top:6px}
+@media (max-width:860px){.top{flex-wrap:wrap}.top .btn.sm{order:5}}
+dialog .pill{background:#fff0c4;color:#7a5a00;padding:3px 14px;font-size:.85rem;font-weight:600}
